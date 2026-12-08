@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>داشبورد نتایج آزمایش‌های پالس سودوکو</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body {
+    background: #0f111a;
+    color: #e2e8f0;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+  h1 {
+    color: #f6ad55;
+    margin-bottom: 8px;
+    font-size: 2rem;
+    text-shadow: 0 0 15px rgba(246, 173, 85, 0.3);
+  }
+  p.subtitle {
+    color: #a0aec0;
+    margin-bottom: 35px;
+    font-size: 1rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 1000px;
+  }
+  .card {
+    background: #1a202c;
+    border: 1px solid #2d3748;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: #4fd1c5;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+  }
+  .card h2 {
+    font-size: 1.25rem;
+    color: #63b3ed;
+    margin-bottom: 12px;
+  }
+  .card p {
+    color: #cbd5e0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .btn {
+    display: inline-block;
+    text-align: center;
+    background: #3182ce;
+    color: white;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+  }
+  .btn:hover {
+    background: #2b6cb0;
+  }
+  .badge {
+    align-self: flex-start;
+    background: #2d3748;
+    color: #68d391;
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h1>🧩 داشبورد چالش‌های پالس سودوکو</h1>
+<p class="subtitle">برای مشاهده گزارش بصری هر بخش، روی دکمه مربوطه کلیک کنید:</p>
+
+<div class="grid">
+  <!-- چالش ۱ -->
+  <div class="card">
+    <div>
+      <span class="badge">چالش ۱</span>
+      <h2>نقطه شکست (Phase Transition)</h2>
+      <p>نمودار میله‌ای انفجار سختی در بازه ۱۵ تا ۲۲ عدد و تحلیل قله سختی مسائل NP-Complete.</p>
+    </div>
+    <a href="/challenge1_chart.html" class="btn">مشاهده نمودار چالش ۱ 📊</a>
+  </div>
+
+  <!-- چالش ۲ -->
+  <div class="card">
+    <div>
+      <span class="badge">چالش ۲</span>
+      <h2>پالس دوقطبی (AI Escargot)</h2>
+      <p>حل سخت‌ترین سودوکوی جهان با پالس معکوس (Hidden Singles) در ۱۵ تلاش با تفکیک رنگی.</p>
+    </div>
+    <a href="/challenge2_result.html" class="btn">مشاهده حل چالش ۲ 🧠</a>
+  </div>
+
+  <!-- چالش ۳ -->
+  <div class="card">
+    <div>
+      <span class="badge">چالش ۳</span>
+      <h2>پالس ضد-اسب شطرنج</h2>
+      <p>بررسی جدول با قید حرکات اسب، بن‌بست بازتاب دیواری و هایلایت تعاملی حرکات روی جدول.</p>
+    </div>
+    <a href="/challenge3_result.html" class="btn">مشاهده چالش ۳ 🐎</a>
+  </div>
+
+  <!-- چالش ۴ -->
+  <div class="card">
+    <div>
+      <span class="badge">چالش ۴</span>
+      <h2>مقیاس‌پذیری ۱۶×۱۶ و ۲۵×۲۵</h2>
+      <p>تست ابعاد بزرگ متقارن همراه با تأییدیه کامل verifyBoard و زمان حل زیر ۲۵ میلی‌ثانیه.</p>
+    </div>
+    <a href="/challenge4_result.html" class="btn">مشاهده چالش ۴ 📐</a>
+  </div>
+
+  <!-- پالس ۲۷×۲۷ -->
+  <div class="card">
+    <div>
+      <span class="badge">پالس ۲۷×۲۷</span>
+      <h2>جدول غول‌پیکر ۲۷×۲۷</h2>
+      <p>جدول ۲۷×۲۷ با بلوک‌های ۳×۹ و رنگ‌آمیزی ۴ لایهٔ موج پالس دیواری.</p>
+    </div>
+    <a href="/sudoku27.html" class="btn">مشاهده جدول ۲۷×۲۷ 🌐</a>
+  </div>
+</div>
+
+</body>
+</html>

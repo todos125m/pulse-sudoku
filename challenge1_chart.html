@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>نقطه شکست پالس – Phase Transition</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Segoe UI',Tahoma,sans-serif;
+    background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+    min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;color:#fff;padding:2rem;
+  }
+  h1{font-size:1.8rem;margin-bottom:.4rem;color:#a78bfa;text-shadow:0 0 20px #7c3aed66}
+  .subtitle{font-size:.9rem;color:#94a3b8;margin-bottom:1.8rem}
+  .wrap{
+    background:rgba(255,255,255,.05);border:1px solid rgba(167,139,250,.3);
+    border-radius:16px;padding:2rem;width:100%;max-width:900px;
+    backdrop-filter:blur(10px);box-shadow:0 8px 32px rgba(0,0,0,.4)
+  }
+  .cards{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:1.4rem}
+  .card{
+    background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.4);
+    border-radius:10px;padding:.7rem 1.2rem;text-align:center;min-width:120px
+  }
+  .card .v{font-size:1.4rem;font-weight:700;color:#a78bfa}
+  .card .l{font-size:.72rem;color:#94a3b8;margin-top:3px}
+  .note{font-size:.75rem;color:#64748b;margin-top:.8rem;text-align:center}
+</style>
+</head>
+<body>
+<h1>📊 نقطه شکست پالس (Phase Transition)</h1>
+<p class="subtitle">میانگین تلاش‌های backtracking solver — 20 آزمایش در هر سطح</p>
+<div class="wrap">
+  <canvas id="chart"></canvas>
+  <div class="cards" id="cards"></div>
+  <p class="note">⚠ حداکثر تعداد تلاش هر پازل: 200,000 — پازل‌های خیلی کم‌سرنخ ممکن است به سقف برخورد کنند</p>
+</div>
+<script>
+const labels=[10,15,17,18,20,22,24,25,27,30,35,40,45,50];
+const data=[78.35,10068.15,87.65,558,107.4,2694.2,201.2,106.05,127.7,101.6,47.65,41.15,36,31];
+const peakIdx=1;
+
+const bg=data.map((_,i)=>i===peakIdx?'rgba(239,68,68,.85)':'rgba(167,139,250,.75)');
+const bc=data.map((_,i)=>i===peakIdx?'#ef4444':'#a78bfa');
+
+new Chart(document.getElementById('chart').getContext('2d'),{
+  type:'bar',
+  data:{
+    labels:labels.map(l=>l+' عدد'),
+    datasets:[{label:'میانگین تلاش‌ها',data,backgroundColor:bg,borderColor:bc,borderWidth:2,borderRadius:6}]
+  },
+  options:{
+    responsive:true,
+    plugins:{
+      legend:{labels:{color:'#e2e8f0',font:{size:13}}},
+      tooltip:{callbacks:{label:c=>' میانگین: '+c.parsed.y.toLocaleString()}}
+    },
+    scales:{
+      x:{ticks:{color:'#cbd5e1'},grid:{color:'rgba(255,255,255,.05)'},
+         title:{display:true,text:'تعداد اعداد داده‌شده',color:'#94a3b8'}},
+      y:{ticks:{color:'#cbd5e1'},grid:{color:'rgba(255,255,255,.08)'},
+         title:{display:true,text:'میانگین تلاش‌های backtracking',color:'#94a3b8'},
+         beginAtZero:true}
+    }
+  }
+});
+
+document.getElementById('cards').innerHTML=`
+  <div class="card"><div class="v">15</div><div class="l">🔴 نقطه شکست</div></div>
+  <div class="card"><div class="v">10,068.15</div><div class="l">بیشترین میانگین</div></div>
+  <div class="card"><div class="v">50</div><div class="l">🟢 آسان‌ترین سطح</div></div>
+  <div class="card"><div class="v">31</div><div class="l">کمترین میانگین</div></div>
+  <div class="card"><div class="v">20</div><div class="l">آزمایش در هر سطح</div></div>
+  <div class="card"><div class="v">14</div><div class="l">سطح مختلف</div></div>
+`;
+</script>
+</body>
+</html>

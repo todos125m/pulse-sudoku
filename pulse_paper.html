@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وزن‌دهی هندسی انتخاب خانه در جست‌وجوی عقب‌گرد سودوکو</title>
+<style>
+  :root{
+    --ink:#14181f; --muted:#5b6472; --line:#d8dde6; --accent:#6d28d9; --accent-soft:#f3efff;
+    --warn:#b45309; --good:#15803d;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f4f5f7; color:var(--ink);
+    font-family:'Vazirmatn','Segoe UI',Tahoma,'Iranian Sans',sans-serif;
+    line-height:1.95; font-size:16px;
+  }
+  .sheet{
+    max-width:860px; margin:32px auto; background:#fff; padding:56px 64px 64px;
+    box-shadow:0 2px 24px rgba(16,24,40,.08); border-radius:6px;
+  }
+  header{border-bottom:1px solid var(--line); padding-bottom:22px; margin-bottom:30px}
+  .kicker{font-size:.78rem; letter-spacing:.06em; color:var(--accent); font-weight:700; margin:0 0 10px}
+  h1{font-size:1.72rem; line-height:1.55; margin:0 0 14px; font-weight:800}
+  .byline{font-size:.85rem; color:var(--muted); margin:0}
+  h2{font-size:1.16rem; margin:38px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); font-weight:800}
+  h3{font-size:1rem; margin:24px 0 8px; font-weight:700}
+  p{margin:0 0 13px; text-align:justify}
+  .abs{background:var(--accent-soft); border:1px solid #e3d9ff; border-radius:6px; padding:18px 22px; margin:0 0 22px}
+  .abs h2{margin:0 0 8px; border:0; font-size:.95rem; color:var(--accent); padding:0}
+  .abs p{font-size:.93rem; margin:0}
+  .kw{font-size:.85rem; color:var(--muted); margin-top:14px}
+  .kw b{color:var(--ink)}
+  figure{margin:26px 0 30px}
+  figure svg{width:100%; height:auto; display:block}
+  figcaption{font-size:.82rem; color:var(--muted); margin-top:10px; line-height:1.8}
+  .legend{display:flex; flex-wrap:wrap; gap:16px; justify-content:center; margin-top:10px; font-size:.78rem; color:var(--muted)}
+  .lg{display:inline-flex; align-items:center; gap:6px}
+  .tw{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:16px 0 10px}
+  table{width:100%; border-collapse:collapse; font-size:.82rem; margin:0; font-variant-numeric:tabular-nums}
+  caption{caption-side:top; text-align:right; font-size:.82rem; color:var(--muted); padding-bottom:8px}
+  th,td{border-bottom:1px solid var(--line); padding:6px 8px; text-align:right}
+  thead th{background:#f7f8fa; font-weight:700; font-size:.78rem; color:#374151; border-bottom:1.5px solid #b9c0cc}
+  td.num{font-family:'Cascadia Mono','Consolas',monospace; direction:ltr; text-align:center}
+  td.strong{font-weight:700}
+  td.good{color:var(--good); font-weight:700}
+  td.bad{color:var(--warn); font-weight:700}
+  .footnote{font-size:.79rem; color:var(--muted); margin-top:6px}
+  .box{border-right:3px solid var(--accent); background:#faf8ff; padding:14px 18px; margin:20px 0; font-size:.92rem}
+  .box.warn{border-color:#d97706; background:#fffbf3}
+  pre{
+    direction:ltr; text-align:left; background:#111827; color:#e5e7eb; padding:18px 20px;
+    border-radius:6px; overflow-x:auto; font-size:.78rem; line-height:1.65;
+    font-family:'Cascadia Mono','Consolas',monospace;
+  }
+  code{font-family:'Cascadia Mono','Consolas',monospace; font-size:.86em; background:#f1f3f7; padding:1px 5px; border-radius:3px; direction:ltr; display:inline-block}
+  ol.refs{padding-right:22px; font-size:.83rem; color:#2b3240}
+  ol.refs li{margin-bottom:9px; line-height:1.85}
+  .eq{
+    direction:ltr; text-align:center; font-family:'Cascadia Mono','Consolas',monospace;
+    background:#f7f8fa; border:1px solid var(--line); border-radius:5px;
+    padding:12px; margin:14px 0; font-size:.84rem;
+  }
+  .meta{display:flex; flex-wrap:wrap; gap:10px 26px; font-size:.8rem; color:var(--muted); margin-top:16px; padding-top:14px; border-top:1px dashed var(--line)}
+  .meta b{color:var(--ink); font-weight:700}
+  footer{margin-top:44px; padding-top:18px; border-top:1px solid var(--line); font-size:.78rem; color:var(--muted); text-align:center}
+  @media (max-width:720px){
+    .sheet{margin:0; padding:28px 20px 40px; border-radius:0}
+    h1{font-size:1.4rem}
+    table{font-size:.72rem}
+  }
+  @media print{
+    body{background:#fff; font-size:10.5pt}
+    .sheet{box-shadow:none; margin:0; padding:0; max-width:none}
+    h2{break-after:avoid}
+    figure,table{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<article class="sheet">
+
+<header>
+  <p class="kicker">گزارش پژوهشی — پروژهٔ پالس</p>
+  <h1>وزن‌دهی هندسیِ انتخاب خانه در جست‌وجوی عقب‌گرد سودوکو:<br>هیوریستیک «فیل‌وار ← رُخ‌وار» و ارزیابی جفتی روی 400 پازل کمینهٔ یکتاجواب</h1>
+  <p class="byline">پروژهٔ پالس · نسخهٔ 2026-11-20</p>
+  <div class="meta">
+    <span>متریک: <b>تعداد گره‌های وارد‌شده</b></span>
+    <span>نمونه: <b>400 پازل</b></span>
+    <span>بذر: <b>20261121</b></span>
+    <span>سقف گره: <b>50,000</b></span>
+  </div>
+</header>
+
+<div class="abs">
+  <h2>چکیده</h2>
+  <p>
+    در جست‌وجوی عقب‌گرد با آبشار قطعی، انتخاب خانهٔ بعدی تعیین می‌کند جست‌وجو تا چه عمقی «رایگان» پیش برود.
+    قاعدهٔ متعارف، کمترین دامنه (MRV) است و تنها معیار آن اندازهٔ دامنه است؛ اما در سودوکو معمولاً چند خانه با دامنهٔ یکسان
+    رقابت می‌کنند و MRV هیچ قاعده‌ای برای شکستن این تساوی ندارد. این مقاله یک تساوی‌شکن ساختاری سبک پیشنهاد می‌کند:
+    خانه‌ای که هم‌زمان روی قطرها/هم‌ترازی‌های هندسیِ صفحه و روی سطر و ستونِ نزدیک به اشباع قرار دارد.
+    امتیاز هر خانه از یک جدول وزن ثابت (بدون محاسبهٔ اضافی) به‌علاوهٔ شمارش هم‌تایان خالی ساخته می‌شود و کلید واژگانی
+    <span dir="ltr">(دامنه، −فیل‌وار، −رُخ‌وار)</span> است. برای جدا کردن اثر هیوریستیک از اثر نمونه، هر دو موتور روی
+    <em>همان</em> 400 پازل کمینهٔ یکتاجواب اجرا شدند. موتور پیشنهادی میانگین گره‌ها را از
+    55 به 26 کاهش داد (52.7٪) و بدترین حالت را از
+    1,057 به 297 رساند (71.9٪ کاهش).
+    این بهبود اما نامتوازن است: در تحلیل جفتی، 60.3٪ پازل‌ها بهتر و
+    34.8٪ بدتر شدند، و میانگین نسبت لگاریتمی 0.70
+    (بازهٔ اطمینان ۹۵٪: 0.63 تا 0.78) است. یعنی سود اصلی از کوتاه شدن دنبالهٔ دم می‌آید، نه از
+    بهبود یکنواخت؛ این نکته در تفسیر نتایج و در کاربرد عملی هیوریستیک تعیین‌کننده است.
+  </p>
+  <p class="kw"><b>واژگان کلیدی:</b> سودوکو · مسئلهٔ ارضای محدودیت · هیوریستیک انتخاب متغیر · MRV · آبشار قطعی · توزیع دم‌سنگین</p>
+</div>
+
+<h2>۱. مقدمه</h2>
+<p>
+  سودوکو یک مسئلهٔ ارضای محدودیت با ۸۱ متغیر، دامنهٔ ۱ تا ۹ و سه خانوادهٔ قید (سطر، ستون، مربع ۳×۳) است.
+  نسخهٔ تعمیم‌یافتهٔ آن NP-کامل است <span dir="ltr">[۱]</span>، اما نمونه‌های استاندارد ۹×۹ در عمل با
+  جست‌وجوی عقب‌گرد و آبشار «تک‌نامزد» در کسری از ثانیه حل می‌شوند. بنابراین معیار جالب توجه در این مسائل،
+  <em>زمان حل</em> نیست؛ <em>هزینهٔ ساختاری جست‌وجو</em> است: چند گره باید باز شود تا اولین جواب پیدا شود.
+</p>
+<p>
+  دو تصمیم، هزینهٔ جست‌وجو را کنترل می‌کنند: (الف) چه مقدار آبشار قطعی پیش از هر حدس اجرا شود، و (ب) کدام خانه برای حدس
+  انتخاب شود. ادبیات کلاسیک ارضای محدودیت تصمیم دوم را با کمترین دامنهٔ باقی‌مانده (MRV) و به‌عنوان گام اول
+  <span dir="ltr">[۲]</span> حل می‌کند و اثبات می‌کند که این انتخاب، اندازهٔ درخت جست‌وجو را کران‌دار می‌کند.
+  مشکل اینجاست که MRV یک <em>مرتب‌سازی کامل</em> از خانه‌ها نمی‌دهد؛ در جدول‌های کم‌سرنخ، ده‌ها خانه دامنهٔ دو یا سه دارند
+  و MRV در میان آن‌ها تنها بر اساس اندیس خانه (یعنی موقعیت فیزیکی در حافظه) تصمیم می‌گیرد. این تصمیم دلبخواه، در
+  جست‌وجویی که هزینه‌اش به‌طور نمایی رشد می‌کند، پیامد آماری بزرگی دارد.
+</p>
+<p>
+  مشارکت این گزارش سه چیز است. نخست، یک تساوی‌شکن هندسیِ ارزان که بدون تغییر در آبشار و بدون حافظهٔ اضافی، ترتیب
+  خانه‌ها را بازتعریف می‌کند. دوم، یک پروتکل ارزیابی <em>جفتی</em>: پازل‌ها یک بار تولید و میان دو موتور مشترک می‌شوند،
+  تا اختلاف مشاهده‌شده فقط به هیوریستیک نسبت داده شود. سوم، و مهم‌تر از هر دو، یک تحلیل انتقادی که نشان می‌دهد
+  «کاهش میانگین ۵۳ درصدی» توصیف ناقصی از واقعیت است: توزیع اثر، دم‌سنگین و دوقطبی است و بخشی از پازل‌ها کندتر می‌شوند.
+</p>
+
+<h2>۲. کارهای مرتبط</h2>
+<p>
+  <b>آبشار و انتشار.</b> نورویگ <span dir="ltr">[۳]</span> حل سودوکو را با ترکیب حذف نامزدها و جست‌وجوی عقب‌گرد
+  با MRV صورت‌بندی کرد و همان خط، مرجع پیاده‌سازی‌های آموزشی امروز است. بِسیر <span dir="ltr">[۴]</span> چارچوب
+  نظری انتشار قید را ارائه می‌کند و نشان می‌دهد آبشار تا نقطهٔ ثابت، معادل اجرای مکرر قواعد استنتاجی است.
+  <b>الگوریتم‌های دقیق.</b> روش Dancing Links نودهای <span dir="ltr">[۵]</span> سودوکو را به مسئلهٔ پوشش دقیق
+  تبدیل می‌کند و از نظر ثابت‌های زمانی بسیار کارآمد است، اما ساختار پیوندی آن با آبشار منطقیِ سبکِ بیت‌ماسک
+  قابل ترکیب نیست. <b>حل‌کننده‌های مبتنی بر تکنیک انسانی.</b> سیمونیس <span dir="ltr">[۶]</span> سودوکو را
+  به‌صورت مدل قید گزارش می‌کند و نشان می‌دهد سختی انسانی با سختی محاسباتی یکی نیست.
+  <b>سختی و گذار فازی.</b> گومز و همکاران <span dir="ltr">[۷]</span> نشان دادند توزیع هزینهٔ جست‌وجو در مسائل
+  ارضای محدودیت تصادفی، دم‌سنگین است؛ دقیقاً همان الگویی که در بخش ۶ این گزارش به‌صورت تجربی بازتولید می‌شود.
+  <b>کمینهٔ سرنخ.</b> مک‌گوایر و همکاران <span dir="ltr">[۸]</span> ثابت کردند سودوکوی ۱۶ سرنخی یکتاجواب وجود ندارد؛
+  این نتیجه، کف ۱۷ سرنخ را که در این گزارش هم به‌عنوان کرانِ ساخت پازل به کار می‌رود، پشتیبانی می‌کند.
+</p>
+<p>
+  آنچه در این میان جای خالی دارد، ارزیابی <em>جفتی و درون‌نمونه‌ای</em> تساوی‌شکن‌های MRV است: پژوهش‌های موجود
+  یا هیوریستیک را روی مجموعه‌های متفاوت می‌سنجند (که اثر نمونه را با اثر روش مخلوط می‌کند) یا فقط میانگین را
+  گزارش می‌کنند (که در توزیع دم‌سنگین گمراه‌کننده است).
+</p>
+
+<h2>۳. صورت‌بندی</h2>
+<p>
+  وضعیت جست‌وجو با پنج آرایه نمایش داده می‌شود: صفحه (۸۱ خانه)، سه بیت‌ماسک ۹ بیتی برای سطرها، ستون‌ها و مربع‌ها،
+  و بیت‌ماسک نامزدهای هر خانهٔ خالی. هر عدد یک بیت است، پس عملگرهای مجموعه‌ای به <code>AND</code>، <code>OR</code>
+  و <code>NOT</code> تبدیل می‌شوند و «تک‌نامزد بودن» با آزمون <code>m &amp; (m-1)</code> تشخیص داده می‌شود.
+</p>
+<div class="eq">cand[i] = FULL &amp; ~(row[r] | col[c] | box[b])&nbsp;&nbsp;،&nbsp;&nbsp;FULL = (1&lt;&lt;9) − 1 = 511</div>
+<p>
+  آبشار، حلقه‌ای است که تا نقطهٔ ثابت تک‌نامزدها را می‌نشاند؛ اگر دامنهٔ خانه‌ای خالی شود، شاخه مرده است.
+  سپس جست‌وجوی عمق‌اول بازگشتی، خانه‌ای را انتخاب می‌کند، مقادیر دامنه را (به‌ترتیب صعودی یا درهم‌شده) امتحان می‌کند
+  و پس از هر نشاندن، آبشار را دوباره اجرا می‌کند. شمارندهٔ <code>nodes</code> با هر بار ورود به تابع بازگشتی یک واحد
+  زیاد می‌شود؛ یعنی گره‌ها، نه عقب‌گردها. این تفکیک مهم است، چون «عقب‌گرد» تنها بخشی از گره‌ها را می‌شمارد و
+  بین دو موتور با نرخ انشعاب متفاوت قابل مقایسه نیست.
+</p>
+<p>
+  پازل‌هایی که پیش از رسیدن به سقف 50,000 گره حل نشوند، <em>نامعلوم</em> علامت می‌خورند،
+  نه «چندجوابی»؛ این تمایز در ساخت پازل یکتاجواب حیاتی است، زیرا سقف‌خوردن را نباید به‌معنای نفی یکتایی گرفت.
+  در اجرای گزارش‌شده هیچ پازلی به سقف نرسید (<code>capped = 0</code>) و هیچ نمونه‌ای ناسازگاری نتیجه نشان نداد
+  (<code>mismatchedOutcome = 0</code>)؛ یعنی هر دو موتور در همهٔ 400 مورد به جواب یکسان و معتبر رسیدند.
+</p>
+
+<h2>۴. هیوریستیک پیشنهادی</h2>
+<p>
+  ایده در یک جمله: وقتی چند خانه دامنهٔ برابر دارند، خانه‌ای را انتخاب کن که «حدس زدن در آن، بیشترین اطلاعات را
+  به بیرون پخش می‌کند». سه مؤلفه این intuition را عملیاتی می‌کنند.
+</p>
+
+<h3>۴.۱. وزن ثابت «فیل‌وار»</h3>
+<p>
+  برای هر خانه یک وزن ثابت و از پیش محاسبه‌شده تعریف می‌شود که به هندسهٔ صفحه حساس است: خانه‌های روی دو قطر اصلی
+  بیشترین وزن را دارند، سپس خانه‌هایی که در دو مربع مختلف اما روی یک «قطر مربع» هم‌ترازند، و در نهایت خانه‌هایی که
+  در یک ردیف از مربع‌ها قرار می‌گیرند:
+</p>
+<div class="eq">
+b(i) = 3·[r = c &nbsp;or&nbsp; r + c = 8] + 2·[r mod 3 = c mod 3 &nbsp;or&nbsp; (r mod 3) + (c mod 3) = 2]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ 1·[⌊r/3⌋ = ⌊c/3⌋ &nbsp;or&nbsp; ⌊r/3⌋ + ⌊c/3⌋ = 2]
+</div>
+<p>
+  مقدار <code>b</code> بین ۰ و ۶ است و چون صفحه ثابت است، یک بار در آغاز برنامه در آرایه‌ای ۸۱ عضوی ذخیره می‌شود.
+  ترم پویا به آن اضافه می‌شود تا وضعیت لحظه‌ای هم دیده شود: کوچک‌ترین تعداد خانهٔ خالی در سطر و ستونِ همان خانه،
+  که نزدیکی به اشباع را می‌سنجد (خانه‌ای که سطر و ستونش تقریباً پر است، با یک حدس، آبشار بزرگ‌تری راه می‌اندازد).
+</p>
+<div class="eq">bishop(i) = 2·b(i) + min(emptyInRow(r), emptyInCol(c))</div>
+
+<h3>۴.۲. ترم «رُخ‌وار»</h3>
+<p>
+  تعداد هم‌تایان خالیِ خانه (سطر + ستون + مربع، بین ۰ و ۲۰) حجم کاری است که آبشارِ پس از این حدس باید انجام دهد.
+  این ترم، برخلاف ترم فیل‌وار، کاملاً به وضعیت جست‌وجو وابسته است و هیچ فرض هندسی‌ای دربارهٔ صفحه ندارد.
+  نام‌گذاری «فیل‌وار ← رُخ‌وار» استعاره‌ای از مهره‌های شطرنج است: فیل، هم‌ترازی‌های قطری را می‌بیند و رُخ، خطوط افقی و عمودی را.
+</p>
+
+<h3>۴.۳. کلید انتخاب</h3>
+<p>
+  انتخاب خانه دقیقاً یک پیمایش روی ۸۱ خانه است با مقایسهٔ واژگانی سه‌گانه:
+</p>
+<div class="eq">key(i) = ( popcount(cand[i]), &nbsp;−bishop(i), &nbsp;−rook(i) )</div>
+<p>
+  مؤلفهٔ اول همان MRV است؛ دو مؤلفهٔ بعد فقط وقتی وارد می‌شوند که دامنه‌ها برابر باشند. در نتیجه هیوریستیک،
+  <em>هرگز</em> خانه‌ای با دامنهٔ بزرگ‌تر از کمینه انتخاب نمی‌کند و کران نظری MRV حفظ می‌شود. هزینهٔ محاسبه در هر گره
+  حداکثر چند هزار عمل سادهٔ عدد صحیح است (شمارش ۹ خانه در سطر، ۹ در ستون و ۲۰ هم‌تا برای هر خانهٔ نامزد)،
+  در حالی که هر شاخه پیش از بازگشت، یک کلون کامل از وضعیت می‌سازد. بنابراین سرباری که هیوریستیک اضافه می‌کند
+  در برابر کار خودِ جست‌وجو ناچیز است.
+</p>
+
+<div class="box">
+  <b>فرضیهٔ مکانیزم.</b> حدس در خانه‌ای که هم‌زمان به چند ساختار تعلق دارد، احتمال آنکه آبشارِ بعدی چند خانهٔ دیگر را
+  نیز قطعی کند بیشتر می‌کند و در نتیجه عمق «رایگان» جست‌وجو افزایش می‌یابد. این گزارش این فرضیه را
+  <em>غیرمستقیم</em> می‌سنجد (از راه توزیع گره‌ها)؛ آزمون مستقیم آن — شمارش خانه‌های حل‌شده با تک‌نامزد به‌ازای هر حدس —
+  در کار آینده آمده است. تا آن زمان، توضیح مکانیزم یک فرضیهٔ کاری است، نه یک نتیجهٔ اثبات‌شده.
+</div>
+
+<div class="box warn">
+  <b>هشدار روش‌شناختی: تقارن.</b> جدول وزن <code>b</code> تحت ترانهاده و چرخش ۱۸۰ درجه ناوردا است، اما تحت
+  چرخش ۹۰ درجه و بازتاب‌های قطری نیست. چون خود مسئلهٔ سودوکو تحت گروه کامل تقارن‌های مربع ناوردا است، این
+  عدم‌ناواری می‌تواند به جهت‌گیری خاص پازل وابسته باشد. نسخهٔ متقارن‌شدهٔ وزن، در بخش ۸ به‌عنوان کار لازم پیشنهاد شده است.
+</div>
+
+<h2>۵. طرح آزمایش</h2>
+<p>
+  <b>تولید.</b> جدول کامل با جست‌وجوی عقب‌گرد و ترتیب تصادفی مقادیر ساخته می‌شود؛ سپس با یک پیمایش تصادفی روی ۸۱ خانه،
+  هر سرنخ تنها در صورتی حذف می‌شود که آزمون یکتایی (شمارش تا دو جواب) بگوید پازل هنوز دقیقاً یک جواب دارد و به سقف
+  گره نخورده است. ناوردای این حفر، «یکتاجواب بودن در هر لحظه» است، پس پازل نهایی کمینه است ولی تعداد سرنخش از پیش
+  معلوم نیست — و دقیقاً به همین دلیل، سبدبندی بر اساس تعداد سرنخِ <em>واقعی</em> انجام می‌شود، نه هدفِ حفر.
+</p>
+<p>
+  <b>مقایسهٔ جفتی.</b> نکتهٔ کلیدی طرح این است که حفر پازل همیشه با موتور پایه (MRV) انجام می‌شود و سپس <em>هر دو</em>
+  موتور روی همان جدول اجرا می‌شوند. اگر برای هر موتور پازل تازه تولید می‌شد، تفاوت نمونه‌ها با تفاوت روش‌ها مخلوط
+  می‌شد و نتیجه قابل انتساب نبود. بذر تصادفی، عدد ثابت <code>20261121</code> است و همهٔ اعداد این گزارش با
+  اجرای دوبارهٔ همان بذر بازتولید می‌شوند.
+</p>
+<p>
+  <b>اعتبارسنجی.</b> هر جواب با یک بررسی مستقل (پیمایش کامل سطرها، ستون‌ها و مربع‌ها با بیت‌ماسک) تأیید می‌شود؛
+  بنابراین «حل شد» به‌معنای «جواب معتبر دارد» است، نه «تابع بازگشتی true برگرداند». پارامترها:
+  400 پازل، سقف 50,000 گره، دامنهٔ سرنخ
+  21 تا 27.
+</p>
+
+<h2>۶. نتایج</h2>
+
+<div class="tw"><table>
+  <caption>جدول ۱ — نتایج به‌ازای سبد سرنخ. ستون‌های کاهش، درصد کاهش از MRV به پالس هستند.</caption>
+  <thead>
+    <tr>
+      <th rowspan="2">سرنخ</th><th rowspan="2">n</th>
+      <th colspan="4">MRV</th><th colspan="4">پالس</th><th colspan="2">کاهش</th>
+    </tr>
+    <tr>
+      <th>میانگین</th><th>میانه</th><th>p90</th><th>بیشینه</th>
+      <th>میانگین</th><th>میانه</th><th>p90</th><th>بیشینه</th>
+      <th>میانگین</th><th>بیشینه</th>
+    </tr>
+  </thead>
+  <tbody><tr>
+    <td class="num">21</td>
+    <td class="num">1</td>
+    <td class="num">47</td><td class="num">47</td><td class="num">47</td><td class="num strong">47</td>
+    <td class="num">25</td><td class="num">25</td><td class="num">25</td><td class="num strong">25</td>
+    <td class="num good">46.8%</td>
+    <td class="num good">46.8%</td>
+  </tr><tr>
+    <td class="num">22</td>
+    <td class="num">8</td>
+    <td class="num">114</td><td class="num">117</td><td class="num">199</td><td class="num strong">247</td>
+    <td class="num">67</td><td class="num">36</td><td class="num">177</td><td class="num strong">222</td>
+    <td class="num good">41.2%</td>
+    <td class="num good">10.1%</td>
+  </tr><tr>
+    <td class="num">23</td>
+    <td class="num">69</td>
+    <td class="num">118</td><td class="num">41</td><td class="num">274</td><td class="num strong">1057</td>
+    <td class="num">39</td><td class="num">24</td><td class="num">82</td><td class="num strong">290</td>
+    <td class="num good">66.9%</td>
+    <td class="num good">72.6%</td>
+  </tr><tr>
+    <td class="num">24</td>
+    <td class="num">146</td>
+    <td class="num">55</td><td class="num">21</td><td class="num">121</td><td class="num strong">1029</td>
+    <td class="num">26</td><td class="num">14</td><td class="num">58</td><td class="num strong">224</td>
+    <td class="num good">52.7%</td>
+    <td class="num good">78.2%</td>
+  </tr><tr>
+    <td class="num">25</td>
+    <td class="num">124</td>
+    <td class="num">25</td><td class="num">14</td><td class="num">51</td><td class="num strong">243</td>
+    <td class="num">20</td><td class="num">11</td><td class="num">41</td><td class="num strong">297</td>
+    <td class="num good">20%</td>
+    <td class="num bad">-22.2%</td>
+  </tr><tr>
+    <td class="num">26</td>
+    <td class="num">41</td>
+    <td class="num">33</td><td class="num">19</td><td class="num">59</td><td class="num strong">291</td>
+    <td class="num">18</td><td class="num">14</td><td class="num">34</td><td class="num strong">91</td>
+    <td class="num good">45.5%</td>
+    <td class="num good">68.7%</td>
+  </tr><tr>
+    <td class="num">27</td>
+    <td class="num">11</td>
+    <td class="num">19</td><td class="num">15</td><td class="num">44</td><td class="num strong">51</td>
+    <td class="num">11</td><td class="num">10</td><td class="num">18</td><td class="num strong">29</td>
+    <td class="num good">42.1%</td>
+    <td class="num good">43.1%</td>
+  </tr></tbody>
+</table></div>
+<p class="footnote">
+  سبدهای ۲۱ و ۲۷ سرنخ به‌ترتیب تنها ۱ و ۱۱ نمونه دارند و فقط برای کامل بودن گزارش آمده‌اند؛ استنباط آماری روی آن‌ها انجام نشده است.
+</p>
+
+<div class="tw"><table>
+  <caption>جدول ۲ — تجمیع کلی و پنجرهٔ اصلی ۲۳–۲۵ سرنخ (339 پازل).</caption>
+  <thead>
+    <tr><th>دامنه</th><th>n</th><th colspan="2">میانگین</th><th colspan="2">میانه</th><th colspan="2">p90</th><th colspan="2">بیشینه</th></tr>
+    <tr><th></th><th></th><th>MRV</th><th>پالس</th><th>MRV</th><th>پالس</th><th>MRV</th><th>پالس</th><th>MRV</th><th>پالس</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>کل</td><td class="num">400</td>
+      <td class="num">55</td><td class="num strong">26</td>
+      <td class="num">19</td><td class="num strong">14</td>
+      <td class="num">128</td><td class="num strong">55</td>
+      <td class="num">1,057</td><td class="num strong">297</td>
+    </tr>
+    <tr>
+      <td>۲۳–۲۵</td><td class="num">339</td>
+      <td class="num">57</td><td class="num strong">27</td>
+      <td class="num">19</td><td class="num strong">14</td>
+      <td class="num">128</td><td class="num strong">57</td>
+      <td class="num">1,057</td><td class="num strong">297</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<figure>
+  <svg viewBox="0 0 760 420" role="img" aria-label="میانگین و صدک ۹۰ گره‌ها بر حسب تعداد سرنخ"><line x1="62" y1="364" x2="742" y2="364" stroke="#dfe3ea" stroke-width="1"/><text x="52" y="368" text-anchor="end" font-size="11" fill="#6b7280">1</text><line x1="62" y1="253.58103702521012" x2="742" y2="253.58103702521012" stroke="#dfe3ea" stroke-width="1"/><text x="52" y="257.5810370252101" text-anchor="end" font-size="11" fill="#6b7280">10</text><line x1="62" y1="143.16207405042027" x2="742" y2="143.16207405042027" stroke="#dfe3ea" stroke-width="1"/><text x="52" y="147.16207405042027" text-anchor="end" font-size="11" fill="#6b7280">100</text><line x1="62" y1="32.74311107563041" x2="742" y2="32.74311107563041" stroke="#dfe3ea" stroke-width="1"/><text x="52" y="36.74311107563041" text-anchor="end" font-size="11" fill="#6b7280">1000</text><text x="62" y="390" text-anchor="middle" font-size="11" fill="#6b7280">21</text><text x="175.33333333333331" y="390" text-anchor="middle" font-size="11" fill="#6b7280">22</text><text x="288.66666666666663" y="390" text-anchor="middle" font-size="11" fill="#6b7280">23</text><text x="402" y="390" text-anchor="middle" font-size="11" fill="#6b7280">24</text><text x="515.3333333333333" y="390" text-anchor="middle" font-size="11" fill="#6b7280">25</text><text x="628.6666666666667" y="390" text-anchor="middle" font-size="11" fill="#6b7280">26</text><text x="742" y="390" text-anchor="middle" font-size="11" fill="#6b7280">27</text><line x1="62" y1="364" x2="742" y2="364" stroke="#9aa3b2"/><text x="402" y="412" text-anchor="middle" font-size="12" fill="#374151">تعداد سرنخ (givens)</text><text transform="translate(16 210) rotate(-90)" text-anchor="middle" font-size="12" fill="#374151">گره‌های جست‌وجو (مقیاس لگاریتمی)</text><polyline points="62,179.36868853437056 175.33333333333331,136.87869937761238 288.66666666666663,135.22493734713163 402,171.83095662602938 515.3333333333333,209.64091394146485 628.6666666666667,196.32726549592124 742,222.8013534825104" fill="none" stroke="#8b98ab" stroke-width="2"  stroke-linejoin="round"/><circle cx="62" cy="179.36868853437056" r="3" fill="#8b98ab"/><circle cx="175.33333333333331" cy="136.87869937761238" r="3" fill="#8b98ab"/><circle cx="288.66666666666663" cy="135.22493734713163" r="3" fill="#8b98ab"/><circle cx="402" cy="171.83095662602938" r="3" fill="#8b98ab"/><circle cx="515.3333333333333" cy="209.64091394146485" r="3" fill="#8b98ab"/><circle cx="628.6666666666667" cy="196.32726549592124" r="3" fill="#8b98ab"/><circle cx="742" cy="222.8013534825104" r="3" fill="#8b98ab"/><polyline points="62,209.64091394146485 175.33333333333331,162.36671397138073 288.66666666666663,188.31629606624242 402,207.76011028009577 515.3333333333333,220.34161707968784 628.6666666666667,225.3941117357263 742,249.01049965529694" fill="none" stroke="#7c3aed" stroke-width="2"  stroke-linejoin="round"/><circle cx="62" cy="209.64091394146485" r="3" fill="#7c3aed"/><circle cx="175.33333333333331" cy="162.36671397138073" r="3" fill="#7c3aed"/><circle cx="288.66666666666663" cy="188.31629606624242" r="3" fill="#7c3aed"/><circle cx="402" cy="207.76011028009577" r="3" fill="#7c3aed"/><circle cx="515.3333333333333" cy="220.34161707968784" r="3" fill="#7c3aed"/><circle cx="628.6666666666667" cy="225.3941117357263" r="3" fill="#7c3aed"/><circle cx="742" cy="249.01049965529694" r="3" fill="#7c3aed"/><polyline points="62,179.36868853437056 175.33333333333331,110.1630272714348 288.66666666666663,94.82611086216242 402,134.02099931059394 515.3333333333333,175.4518719485866 628.6666666666667,168.46435729265392 742,182.53165976425237" fill="none" stroke="#8b98ab" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round"/><circle cx="62" cy="179.36868853437056" r="3" fill="#8b98ab"/><circle cx="175.33333333333331" cy="110.1630272714348" r="3" fill="#8b98ab"/><circle cx="288.66666666666663" cy="94.82611086216242" r="3" fill="#8b98ab"/><circle cx="402" cy="134.02099931059394" r="3" fill="#8b98ab"/><circle cx="515.3333333333333" cy="175.4518719485866" r="3" fill="#8b98ab"/><circle cx="628.6666666666667" cy="168.46435729265392" r="3" fill="#8b98ab"/><circle cx="742" cy="182.53165976425237" r="3" fill="#8b98ab"/><polyline points="62,209.64091394146485 175.33333333333331,115.78112313327826 288.66666666666663,152.67865909300244 402,169.28410967006604 515.3333333333333,185.91807903852472 628.6666666666667,194.89568616243994 742,225.3941117357263" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round"/><circle cx="62" cy="209.64091394146485" r="3" fill="#7c3aed"/><circle cx="175.33333333333331" cy="115.78112313327826" r="3" fill="#7c3aed"/><circle cx="288.66666666666663" cy="152.67865909300244" r="3" fill="#7c3aed"/><circle cx="402" cy="169.28410967006604" r="3" fill="#7c3aed"/><circle cx="515.3333333333333" cy="185.91807903852472" r="3" fill="#7c3aed"/><circle cx="628.6666666666667" cy="194.89568616243994" r="3" fill="#7c3aed"/><circle cx="742" cy="225.3941117357263" r="3" fill="#7c3aed"/></svg>
+  <div class="legend"><span class="lg"><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="#8b98ab" stroke-width="2" /></svg>MRV — میانگین</span><span class="lg"><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="#7c3aed" stroke-width="2" /></svg>پالس — میانگین</span><span class="lg"><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="#8b98ab" stroke-width="2" stroke-dasharray="6 5"/></svg>MRV — صدک ۹۰</span><span class="lg"><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 5"/></svg>پالس — صدک ۹۰</span></div>
+  <figcaption>
+    <b>شکل ۱.</b> میانگین و صدک ۹۰ گره‌ها بر حسب تعداد سرنخ (محور عمودی لگاریتمی). بیشترین فاصلهٔ دو موتور در
+    سبدهای ۲۳ و ۲۴ دیده می‌شود؛ در سبد ۲۵ منحنی‌ها به هم نزدیک می‌شوند و بیشینهٔ پالس بدتر از MRV است (جدول ۱).
+  </figcaption>
+</figure>
+
+<div class="tw"><table>
+  <caption>جدول ۳ — تحلیل جفتی روی 400 پازل مشترک.</caption>
+  <thead><tr><th>سنجه</th><th>مقدار</th><th>تفسیر</th></tr></thead>
+  <tbody>
+    <tr><td>پازل‌های بهتر / مساوی / بدتر</td><td class="num">241 / 20 / 139</td><td>بیشتر از نیمی بهتر، اما اقلیت بزرگی بدتر</td></tr>
+    <tr><td>میانهٔ نسبت گره (پالس ÷ MRV)</td><td class="num">0.80</td><td>پازل میانه 20.0٪ سریع‌تر</td></tr>
+    <tr><td>میانگین هندسی نسبت</td><td class="num">0.70</td><td>بازهٔ بوت‌استرپ ۹۵٪: 0.63 – 0.78</td></tr>
+    <tr><td>میانگین حسابی نسبت</td><td class="num">1.17</td><td>بزرگ‌تر از یک: چند نمونهٔ دنباله‌ای، میانگین را بالا می‌کشند</td></tr>
+    <tr><td>آزمون علامت (241 در برابر 139)</td><td class="num">z = 5.18</td><td>p ≈ 2.2e-7 (دوطرفه، تقریب نرمال)</td></tr>
+    <tr><td>مجموع گره‌ها</td><td class="num">21,814 → 10,439</td><td>52.1٪ کاهش کل کار</td></tr>
+    <tr><td>موارد بیش از دو برابر بدتر / بهتر</td><td class="num">58 / 122</td><td>عدم تقارن شدید در دو دنباله</td></tr>
+  </tbody>
+</table></div>
+
+<figure>
+  <svg viewBox="0 0 560 460" role="img" aria-label="پراکندگی گره‌های دو موتور روی هر پازل"><line x1="56" y1="18" x2="56" y2="408" stroke="#eef0f4"/><line x1="56" y1="408" x2="542" y2="408" stroke="#eef0f4"/><text x="56" y="432" text-anchor="middle" font-size="10" fill="#6b7280">1</text><text x="48" y="411" text-anchor="end" font-size="10" fill="#6b7280">1</text><line x1="213.83416472278788" y1="18" x2="213.83416472278788" y2="408" stroke="#eef0f4"/><line x1="56" y1="281.34295423479983" x2="542" y2="281.34295423479983" stroke="#eef0f4"/><text x="213.83416472278788" y="432" text-anchor="middle" font-size="10" fill="#6b7280">10</text><text x="48" y="284.34295423479983" text-anchor="end" font-size="10" fill="#6b7280">10</text><line x1="371.66832944557575" y1="18" x2="371.66832944557575" y2="408" stroke="#eef0f4"/><line x1="56" y1="154.68590846959972" x2="542" y2="154.68590846959972" stroke="#eef0f4"/><text x="371.66832944557575" y="432" text-anchor="middle" font-size="10" fill="#6b7280">100</text><text x="48" y="157.68590846959972" text-anchor="end" font-size="10" fill="#6b7280">100</text><line x1="529.5024941683636" y1="18" x2="529.5024941683636" y2="408" stroke="#eef0f4"/><line x1="56" y1="28.028862704399582" x2="542" y2="28.028862704399582" stroke="#eef0f4"/><text x="529.5024941683636" y="432" text-anchor="middle" font-size="10" fill="#6b7280">1000</text><text x="48" y="31.028862704399582" text-anchor="end" font-size="10" fill="#6b7280">1000</text><line x1="56" y1="408" x2="542" y2="18" stroke="#9aa3b2" stroke-width="1.4" stroke-dasharray="5 4"/><circle cx="324.2" cy="281.3" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="286.8" cy="266.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="178.8" cy="309.4" r="2.4" fill="#9aa3b2" fill-opacity="0.55"/><circle cx="270.9" cy="276.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="432.5" cy="193.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="206.6" cy="259.0" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="329.4" cy="309.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="315.4" cy="271.3" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="330.7" cy="196.2" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="286.8" cy="240.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="310.6" cy="155.8" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="305.3" cy="209.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="264.7" cy="369.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="198.5" cy="219.1" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="151.0" cy="262.8" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="289.1" cy="309.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="257.8" cy="287.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="178.8" cy="262.8" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="241.6" cy="220.9" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="198.5" cy="266.9" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="364.4" cy="319.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="408.0" cy="309.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="198.5" cy="262.8" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="226.3" cy="309.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="289.1" cy="347.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="198.5" cy="214.0" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="246.1" cy="233.2" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="131.3" cy="293.6" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="286.8" cy="233.2" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="281.9" cy="255.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="189.4" cy="319.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="241.6" cy="287.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="198.5" cy="369.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="226.3" cy="293.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="293.6" cy="226.7" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="316.9" cy="319.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="264.7" cy="266.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="103.5" cy="319.5" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="270.9" cy="224.7" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="291.4" cy="220.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="359.7" cy="233.2" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="178.8" cy="331.7" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="331.9" cy="202.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="206.6" cy="287.1" r="2.4" fill="#9aa3b2" fill-opacity="0.55"/><circle cx="254.1" cy="276.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="388.6" cy="189.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="435.8" cy="209.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="367.4" cy="259.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="189.4" cy="210.9" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="303.5" cy="214.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="345.2" cy="217.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="250.2" cy="281.3" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="303.5" cy="262.8" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="276.6" cy="210.9" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="241.6" cy="249.0" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="226.3" cy="319.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="444.9" cy="252.2" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="166.3" cy="287.1" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="318.4" cy="287.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="226.3" cy="309.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="273.8" cy="178.4" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="189.4" cy="191.7" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="131.3" cy="319.5" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="151.0" cy="331.7" r="2.4" fill="#9aa3b2" fill-opacity="0.55"/><circle cx="457.5" cy="96.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="322.8" cy="226.7" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="257.8" cy="249.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="246.1" cy="266.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="264.7" cy="287.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="206.6" cy="214.0" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="308.9" cy="192.8" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="151.0" cy="319.5" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="198.5" cy="301.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="103.5" cy="301.0" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="391.7" cy="209.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="335.5" cy="287.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="322.8" cy="235.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="415.7" cy="262.8" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="206.6" cy="233.2" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="270.9" cy="252.2" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="220.4" cy="293.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="284.4" cy="369.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="226.3" cy="255.5" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="178.8" cy="331.7" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="441.5" cy="161.7" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="318.4" cy="243.2" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="346.2" cy="169.1" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="408.4" cy="110.8" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="395.7" cy="94.8" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="289.1" cy="240.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="241.6" cy="266.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="305.3" cy="287.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="131.3" cy="293.6" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="246.1" cy="154.7" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="236.9" cy="230.9" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="231.8" cy="230.9" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="261.3" cy="233.2" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="380.0" cy="293.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="352.9" cy="249.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="246.1" cy="209.4" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="103.5" cy="369.9" r="2.4" fill="#9aa3b2" fill-opacity="0.55"/><circle cx="198.5" cy="309.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="178.8" cy="287.1" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="433.6" cy="207.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="198.5" cy="309.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="198.5" cy="293.6" r="2.4" fill="#9aa3b2" fill-opacity="0.55"/><circle cx="358.1" cy="243.2" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="429.4" cy="249.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="367.4" cy="198.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="236.9" cy="287.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="198.5" cy="309.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="189.4" cy="271.3" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="281.9" cy="255.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="226.3" cy="281.3" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="363.7" cy="214.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="198.5" cy="293.6" r="2.4" fill="#9aa3b2" fill-opacity="0.55"/><circle cx="246.1" cy="238.0" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="411.2" cy="129.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="178.8" cy="331.7" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="189.4" cy="266.9" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="405.2" cy="252.2" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="434.2" cy="116.8" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="439.8" cy="252.2" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="206.6" cy="319.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="231.8" cy="287.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="56.0" cy="408.0" r="2.4" fill="#9aa3b2" fill-opacity="0.55"/><circle cx="213.8" cy="309.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="166.3" cy="319.5" r="2.4" fill="#9aa3b2" fill-opacity="0.55"/><circle cx="284.4" cy="230.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="345.2" cy="168.4" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="324.2" cy="178.4" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="189.4" cy="243.2" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="279.3" cy="222.8" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="254.1" cy="271.3" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="166.3" cy="293.6" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="273.8" cy="195.1" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="206.6" cy="319.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="531.5" cy="110.3" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="379.4" cy="187.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="198.5" cy="281.3" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="103.5" cy="319.5" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="151.0" cy="287.1" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="246.1" cy="287.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="151.0" cy="347.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="303.5" cy="301.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="273.8" cy="347.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="198.5" cy="271.3" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="56.0" cy="408.0" r="2.4" fill="#9aa3b2" fill-opacity="0.55"/><circle cx="468.6" cy="132.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="337.8" cy="181.9" r="2.4" fill="#9aa3b2" fill-opacity="0.55"/><circle cx="336.7" cy="172.0" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="264.7" cy="319.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="178.8" cy="301.0" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="226.3" cy="201.1" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="270.9" cy="259.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="198.5" cy="319.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="226.3" cy="202.4" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="151.0" cy="235.5" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="236.9" cy="287.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="370.3" cy="230.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="198.5" cy="228.8" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="198.5" cy="252.2" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="254.1" cy="222.8" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="151.0" cy="347.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="360.5" cy="148.0" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="178.8" cy="287.1" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="319.9" cy="230.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="291.4" cy="226.7" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="328.1" cy="222.8" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="532.8" cy="192.8" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="440.5" cy="205.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="264.7" cy="246.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="388.6" cy="220.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="301.6" cy="217.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="250.2" cy="331.7" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="241.6" cy="249.0" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="241.6" cy="281.3" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="315.4" cy="238.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="308.9" cy="188.6" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="291.4" cy="243.2" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="264.7" cy="276.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="267.9" cy="165.6" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="331.9" cy="235.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="151.0" cy="319.5" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="178.8" cy="309.4" r="2.4" fill="#9aa3b2" fill-opacity="0.55"/><circle cx="131.3" cy="252.2" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="341.1" cy="159.9" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="198.5" cy="252.2" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="189.4" cy="301.0" r="2.4" fill="#9aa3b2" fill-opacity="0.55"/><circle cx="264.7" cy="233.2" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="279.3" cy="271.3" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="198.5" cy="276.1" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="206.6" cy="243.2" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="383.6" cy="271.3" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="279.3" cy="235.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="264.7" cy="214.0" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="333.1" cy="249.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="391.7" cy="255.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="178.8" cy="347.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="166.3" cy="252.2" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="284.4" cy="209.4" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="403.9" cy="181.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="189.4" cy="293.6" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="315.4" cy="293.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="178.8" cy="301.0" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="151.0" cy="319.5" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="279.3" cy="271.3" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="344.2" cy="188.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="407.2" cy="243.2" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="386.4" cy="301.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="226.3" cy="266.9" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="281.9" cy="206.5" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="408.0" cy="201.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="198.5" cy="189.6" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="533.3" cy="293.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="236.9" cy="293.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="178.8" cy="347.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="279.3" cy="224.7" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="335.5" cy="259.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="331.9" cy="187.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="220.4" cy="243.2" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="231.8" cy="287.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="166.3" cy="319.5" r="2.4" fill="#9aa3b2" fill-opacity="0.55"/><circle cx="246.1" cy="190.7" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="264.7" cy="281.3" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="344.2" cy="191.7" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="178.8" cy="281.3" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="340.0" cy="259.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="270.9" cy="281.3" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="426.3" cy="135.8" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="328.1" cy="309.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="166.3" cy="331.7" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="257.8" cy="240.5" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="166.3" cy="319.5" r="2.4" fill="#9aa3b2" fill-opacity="0.55"/><circle cx="281.9" cy="252.2" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="321.4" cy="331.7" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="166.3" cy="266.9" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="226.3" cy="271.3" r="2.4" fill="#9aa3b2" fill-opacity="0.55"/><circle cx="206.6" cy="309.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="261.3" cy="249.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="206.6" cy="281.3" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="418.1" cy="219.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="250.2" cy="281.3" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="487.9" cy="172.8" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="213.8" cy="266.9" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="264.7" cy="207.9" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="321.4" cy="118.5" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="374.4" cy="276.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="131.3" cy="369.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="220.4" cy="331.7" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="303.5" cy="276.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="166.3" cy="293.6" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="241.6" cy="309.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="178.8" cy="319.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="206.6" cy="230.9" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="220.4" cy="262.8" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="506.3" cy="167.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="385.3" cy="201.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="279.3" cy="271.3" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="178.8" cy="233.2" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="198.5" cy="178.4" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="347.2" cy="181.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="281.9" cy="240.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="103.5" cy="301.0" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="220.4" cy="276.1" r="2.4" fill="#9aa3b2" fill-opacity="0.55"/><circle cx="131.3" cy="331.7" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="463.2" cy="206.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="305.3" cy="293.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="297.7" cy="347.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="355.5" cy="182.8" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="380.6" cy="301.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="415.7" cy="167.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="307.1" cy="252.2" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="286.8" cy="319.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="213.8" cy="309.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="103.5" cy="293.6" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="297.7" cy="182.8" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="198.5" cy="161.1" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="189.4" cy="319.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="373.0" cy="226.7" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="378.8" cy="161.7" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="318.4" cy="230.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="284.4" cy="309.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="213.8" cy="243.2" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="206.6" cy="301.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="416.7" cy="184.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="293.6" cy="309.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="329.4" cy="276.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="166.3" cy="235.5" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="419.2" cy="319.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="198.5" cy="271.3" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="213.8" cy="293.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="276.6" cy="301.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="299.7" cy="301.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="291.4" cy="235.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="324.2" cy="246.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="307.1" cy="205.1" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="178.8" cy="301.0" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="189.4" cy="331.7" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="198.5" cy="262.8" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="343.2" cy="319.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="315.4" cy="196.2" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="206.6" cy="293.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="307.1" cy="287.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="299.7" cy="301.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="365.2" cy="281.3" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="198.5" cy="222.8" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="178.8" cy="319.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="220.4" cy="281.3" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="293.6" cy="262.8" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="356.4" cy="224.7" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="264.7" cy="266.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="344.2" cy="271.3" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="198.5" cy="281.3" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="411.2" cy="163.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="198.5" cy="301.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="310.6" cy="309.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="313.8" cy="178.4" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="257.8" cy="259.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="189.4" cy="255.5" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="325.5" cy="222.8" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="267.9" cy="331.7" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="231.8" cy="293.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="198.5" cy="309.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="131.3" cy="301.0" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="250.2" cy="293.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="246.1" cy="276.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="220.4" cy="293.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="289.1" cy="293.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="241.6" cy="195.1" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="206.6" cy="246.0" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="413.8" cy="143.3" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="325.5" cy="193.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="295.7" cy="243.2" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="313.8" cy="193.9" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="231.8" cy="331.7" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="151.0" cy="276.1" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="310.6" cy="207.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="198.5" cy="222.8" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="375.7" cy="156.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="226.3" cy="266.9" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="220.4" cy="276.1" r="2.4" fill="#9aa3b2" fill-opacity="0.55"/><circle cx="198.5" cy="293.6" r="2.4" fill="#9aa3b2" fill-opacity="0.55"/><circle cx="166.3" cy="331.7" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="276.6" cy="185.6" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="166.3" cy="259.0" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="264.7" cy="243.2" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="151.0" cy="287.1" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="377.6" cy="226.7" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="236.9" cy="276.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="257.8" cy="246.0" r="2.4" fill="#9aa3b2" fill-opacity="0.55"/><circle cx="341.1" cy="189.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="246.1" cy="262.8" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="267.9" cy="347.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="284.4" cy="246.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="417.4" cy="262.8" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="333.1" cy="191.7" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="213.8" cy="255.5" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="338.9" cy="249.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="261.3" cy="238.0" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="236.9" cy="301.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="189.4" cy="243.2" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="284.4" cy="262.8" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="213.8" cy="309.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="267.9" cy="249.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="226.3" cy="309.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="198.5" cy="259.0" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="103.5" cy="293.6" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="220.4" cy="235.5" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="325.5" cy="319.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="310.6" cy="190.7" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="198.5" cy="233.2" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="198.5" cy="207.9" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="246.1" cy="259.0" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="231.8" cy="228.8" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="131.3" cy="209.4" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="291.4" cy="309.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="433.6" cy="210.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="226.3" cy="276.1" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="236.9" cy="319.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="254.1" cy="331.7" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="189.4" cy="266.9" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="220.4" cy="224.7" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="103.5" cy="369.9" r="2.4" fill="#9aa3b2" fill-opacity="0.55"/><circle cx="151.0" cy="309.4" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="151.0" cy="309.4" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="450.5" cy="271.3" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="337.8" cy="146.0" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="250.2" cy="266.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="257.8" cy="309.4" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="220.4" cy="293.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="131.3" cy="319.5" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="241.6" cy="262.8" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="261.3" cy="293.6" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="487.6" cy="119.7" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="250.2" cy="249.0" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="189.4" cy="319.5" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="178.8" cy="369.9" r="2.4" fill="#7c3aed" fill-opacity="0.55"/><circle cx="198.5" cy="271.3" r="2.4" fill="#d97706" fill-opacity="0.55"/><circle cx="261.3" cy="210.9" r="2.4" fill="#d97706" fill-opacity="0.55"/><line x1="56" y1="408" x2="542" y2="408" stroke="#9aa3b2"/><line x1="56" y1="18" x2="56" y2="408" stroke="#9aa3b2"/><text x="299" y="452" text-anchor="middle" font-size="11" fill="#374151">MRV — گره (لگاریتمی)</text><text transform="translate(14 213) rotate(-90)" text-anchor="middle" font-size="11" fill="#374151">پالس — گره (لگاریتمی)</text></svg>
+  <div class="legend">
+    <span class="lg"><svg width="10" height="10"><circle cx="5" cy="5" r="4" fill="#7c3aed"/></svg>پالس بهتر</span>
+    <span class="lg"><svg width="10" height="10"><circle cx="5" cy="5" r="4" fill="#d97706"/></svg>پالس بدتر</span>
+    <span class="lg"><svg width="10" height="10"><circle cx="5" cy="5" r="4" fill="#9aa3b2"/></svg>مساوی</span>
+  </div>
+  <figcaption>
+    <b>شکل ۲.</b> هر نقطه یک پازل است: افقی گره‌های MRV، عمودی گره‌های پالس (هر دو لگاریتمی). نقاط زیر خط چین
+    بهتر شدن و بالای آن بدتر شدن را نشان می‌دهند. ساختار ابر نقطه‌ای — خوشهٔ متراکم اطراف خط و دنبالهٔ پراکندهٔ
+    بالای چپ — همان دوقطبی‌بودن اثر است که میانگین پنهانش می‌کند.
+  </figcaption>
+</figure>
+
+<div class="tw"><table>
+  <caption>جدول ۴ — تعداد پازل‌هایی که از آستانهٔ گره عبور می‌کنند (معیار عملی سقف زمان).</caption>
+  <thead><tr><th>آستانه</th><th>MRV</th><th>پالس</th><th>تغییر</th></tr></thead>
+  <tbody>
+    <tr><td class="num">> 50</td><td class="num">94</td><td class="num strong">51</td><td class="num">43 مورد کمتر</td></tr><tr><td class="num">> 100</td><td class="num">52</td><td class="num strong">13</td><td class="num">39 مورد کمتر</td></tr><tr><td class="num">> 200</td><td class="num">21</td><td class="num strong">4</td><td class="num">17 مورد کمتر</td></tr><tr><td class="num">> 300</td><td class="num">10</td><td class="num strong">0</td><td class="num">10 مورد کمتر</td></tr>
+  </tbody>
+</table></div>
+
+<h2>۷. بحث</h2>
+<h3>۷.۱. سود از کجا می‌آید؟</h3>
+<p>
+  مجموع گره‌ها 52.1٪ کاهش یافته و بدترین پازل مجموعه از
+  1,057 به 297 رسیده است. اما میانهٔ نسبت‌ها تنها
+  20.0٪ بهبود نشان می‌دهد. این شکاف، امضای یک توزیع دم‌سنگین است: در بیشتر پازل‌ها
+  هیوریستیک چند گره صرفه‌جویی می‌کند، در گروهی کوچک اما بسیار گران، جست‌وجوی MRV را از یک مسیر انحرافی طولانی
+  نجات می‌دهد. تعداد پازل‌های بالای ۱۰۰ گره از 52 به 13 و تعداد موارد بالای ۲۰۰ گره از
+  21 به 4 کاهش یافته است؛ این همان چیزی است که در کاربرد عملی (بودجهٔ زمان یا حافظه) اهمیت دارد.
+</p>
+<h3>۷.۲. هزینه: 139 پازل کندتر</h3>
+<p>
+  بهبود یکنواخت نیست. 139 پازل (34.8٪) کندتر شده‌اند و
+  58 مورد بیش از دو برابر. در سبد ۲۵ سرنخ، بیشینه از 243 به 297 بدتر شده است
+  (-22.2٪). یک خوانش محتمل: در جدول‌های متراکم، خانه‌های با وزن هندسی بالا ممکن است دامنهٔ دو داشته باشند
+  در حالی که هم‌تایانشان نیز تقریباً همین وضع را دارند؛ در چنین حالتی ترم رُخ‌وار اطلاعات تفکیک‌کنندهٔ کمتری دارد و
+  انتخابِ «مرکزی» می‌تواند شاخهٔ پرهزینه‌تری باز کند. این خوانش آزمون‌پذیر است (بخش ۸) و در این گزارش تنها به‌عنوان فرضیه مطرح می‌شود.
+</p>
+<h3>۷.۳. چرا میانگین به‌تنهایی گمراه‌کننده است</h3>
+<p>
+  اگر تنها سطر «کاهش میانگین» گزارش می‌شد، خواننده گمان می‌کرد هیوریستیک تقریباً همه‌جا بهتر است. جدول ۳ و شکل ۲
+  خلاف این را نشان می‌دهند. سه سنجه در کنار هم — میانهٔ نسبت، میانگین هندسی و شمارش بهتر/بدتر — تصویری صادق‌تر می‌دهند.
+  آزمون علامت (z = 5.18) می‌گوید غلبهٔ تعداد موارد بهتر بر موارد بدتر، تصادفی نیست؛ اما «غلبه» با «بهبود یکنواخت» یکی نیست.
+</p>
+<h3>۷.۴. پیامد عملی</h3>
+<p>
+  اگر هدف «کم کردن بدترین حالت» باشد، هیوریستیک سود روشنی دارد: صفر مورد بالای ۳۰۰ گره در برابر
+  10 مورد در MRV. اگر هدف «کمینه کردن مجموع زمان روی مجموعه‌ای بزرگ» باشد، سود همچنان مثبت است
+  (52.1٪) اما باید با آگاهی از واریانس انتخاب شود.
+</p>
+
+<h2>۸. تهدیدهای اعتبار</h2>
+<p>
+  <b>۱) تک‌خانوادهٔ مولد.</b> همهٔ پازل‌ها از یک مولد و یک بذر آمده‌اند. سودوکوهای «انسانی-سخت» (مثل نمونه‌های
+  حداقلی شناخته‌شده) ساختار متفاوتی دارند و ممکن است رفتار هیوریستیک را وارونه کنند. بدون آزمون روی مجموعهٔ مستقل
+  (مثلاً مجموعه‌های ۱۷ سرنخی یا پازل‌های مسابقات)، دامنهٔ تعمیم ادعا محدود است.
+</p>
+<p>
+  <b>۲) هم‌بستگی مولد و داور.</b> حفر پازل با MRV انجام شده است. این انتخاب برای برابری دو موتور درست است، اما
+  به این معناست که مجموعهٔ پازل‌ها به‌طور ضمنی برای MRV «منصفانه» ساخته شده‌اند؛ موتور دیگری ممکن است پازل‌های
+  متفاوتی دشوار بداند.
+</p>
+<p>
+  <b>۳) معیار گره، نه زمان.</b> سنجش با گره‌ها، اثر ثابت‌های زمانی و اثر سربار هیوریستیک را حذف می‌کند. این برای
+  انتساب علّی خوب است، اما زمان دیوارِ واقعی اندازه‌گیری نشده است. اگر سربار هر گره در موتور پالس به‌طور محسوسی
+  بیشتر باشد، کاهش گره لزوماً به کاهش زمان تبدیل نمی‌شود.
+</p>
+<p>
+  <b>۴) وزن‌های دستی.</b> ضرایب ۳ و ۲ و ۱ و ضریب ۲ روی ترم فیل‌وار، انتخاب‌های طراحی‌اند و با اعتبارسنجی متقابل
+  تنظیم نشده‌اند. خطر برازش به همین یک مجموعهٔ داده واقعی است. برای کاهش این خطر، وزن‌ها باید روی یک نیمه تنظیم و
+  روی نیمهٔ دیگر آزمون شوند.
+</p>
+<p>
+  <b>۵) ناوردایی ناقص.</b> همان‌طور که در بخش ۴ گفته شد، جدول وزن تحت گروه کامل تقارن‌های صفحه ناوردا نیست؛
+  بنابراین نتیجه می‌تواند به جهت‌گیری پازل وابسته باشد. آزمون پیشنهادی: اجرای همان هیوریستیک روی هشت تبدیل متقارن
+  هر پازل و بررسی پایداری توزیع.
+</p>
+<p>
+  <b>۶) سبدهای کوچک.</b> سبدهای ۲۱ و ۲۷ سرنخ به‌ترتیب ۱ و ۱۱ نمونه دارند؛ درصدهای آن‌ها توصیفی‌اند و نباید مبنای استنباط قرار گیرند.
+</p>
+
+<h2>۹. نتیجه‌گیری و کار آینده</h2>
+<p>
+  یک تساوی‌شکن هندسیِ ارزان برای MRV توانست مجموع گره‌ها را در یک بنچمارک جفتیِ 400 پازلی
+  حدود نصف کند و بدترین حالت را به یک‌چهارم برساند، بدون آنکه در هیچ نمونه‌ای جواب تغییر کند. در همان حال،
+  تحلیل جفتی نشان داد اثر، دوقطبی و دم‌سنگین است. بنابراین ادعای درست این است:
+  <em>«پالس، دنبالهٔ دم توزیع هزینه را کوتاه می‌کند»</em>، نه «پالس همیشه سریع‌تر است».
+</p>
+<p>
+  چهار گام بعدی، به‌ترتیب اولویت: (۱) افزودن <em>تک‌نامزد پنهان</em> به آبشار — این تکنیک در چالش ۲ روی
+  «AI Escargot» بخش بزرگی از خانه‌ها را بدون حدس پر می‌کند و انتظار می‌رود کف توزیع را هم پایین بیاورد،
+  هرچند هزینهٔ هر گره را بالا می‌برد؛ (۲) سنجش زمان دیوار و شمارش خانه‌های حل‌شده با تک‌نامزد به‌ازای هر حدس،
+  برای آزمون مستقیم فرضیهٔ مکانیزم؛ (۳) آزمون روی مجموعهٔ مستقل و بیرونی؛ (۴) متقارن‌سازی جدول وزن و تنظیم
+  ضرایب با اعتبارسنجی متقابل.
+</p>
+
+<h2>پیوست الف — شبه‌کد انتخاب خانه</h2>
+<pre>function selectCell(state, engine):
+    best ← −1; bestCount ← 10; bestBishop ← −1; bestRook ← −1
+
+    for i in 0 … 80:
+        if state.board[i] ≠ 0: continue
+        n ← popcount(state.cand[i])
+        if n = 0: return i                     # بن‌بست؛ آبشار بالادست آن را می‌بندد
+
+        if engine = MRV:                       # موتور پایه
+            if n &lt; bestCount: best ← i; bestCount ← n
+            continue
+
+        if n &gt; bestCount: continue             # کران MRV هرگز نقض نمی‌شود
+        bishop ← 2·BISHOP[i] + min(emptyInRow(i), emptyInCol(i))
+        rook   ← emptyPeers(i)
+
+        if n &lt; bestCount
+           or bishop &gt; bestBishop
+           or (bishop = bestBishop and rook &gt; bestRook):
+            best ← i; bestCount ← n; bestBishop ← bishop; bestRook ← rook
+
+    return best                                # −1 یعنی جدول کامل است</pre>
+<p class="footnote">
+  نکتهٔ پیاده‌سازی: چون <code>bestCount</code> پس از هر بهبود به‌روز می‌شود، پیمایش با مؤلفهٔ اول به‌صورت
+  واژگانی رفتار می‌کند؛ شرط <code>n &gt; bestCount</code> باعث می‌شود خانه‌های با دامنهٔ بزرگ‌تر هرگز وارد مقایسهٔ
+  ثانویه نشوند. این همان چیزی است که تضمین می‌کند هیوریستیک فقط «تساوی‌شکن» است.
+</p>
+
+<h2>پیوست ب — بازتولید</h2>
+<pre>node challenge1_clean.js --baseline     # گذار فازی: حذف تصادفی سرنخ
+node challenge1_clean.js --unique       # پازل‌های کمینهٔ یکتاجواب (UNIQUE_TRIALS)
+COMPARE_TRIALS=400 node challenge1_clean.js --compare
+node make_pulse_paper.js                # ساخت همین مقاله از JSON</pre>
+<p class="footnote">
+  فایل‌های داده: <code>challenge1_engine_compare.json</code> (منبع جدول‌ها و شکل‌ها)،
+  <code>challenge1_clean_metrics.json</code> و <code>challenge1_unique_metrics.json</code> (گذار فازی).
+  نمودار تعاملی: <code>challenge1_engine_chart.html</code>.
+</p>
+
+<h2>مراجع</h2>
+<ol class="refs">
+  <li>Yato, T., &amp; Seta, T. (2003). Complexity and completeness of finding another solution and its application to puzzles. <i>IEICE Transactions on Fundamentals of Electronics, Communications and Computer Sciences</i>, E86-A(5), 1052–1060.</li>
+  <li>Haralick, R. M., &amp; Elliott, G. L. (1980). Increasing tree search efficiency for constraint satisfaction problems. <i>Artificial Intelligence</i>, 14(3), 263–313.</li>
+  <li>Norvig, P. (2009). Solving every Sudoku puzzle. <i>norvig.com/sudoku.html</i>.</li>
+  <li>Bessiere, C. (2006). Constraint propagation. In F. Rossi, P. van Beek, &amp; T. Walsh (Eds.), <i>Handbook of Constraint Programming</i> (pp. 29–83). Elsevier.</li>
+  <li>Knuth, D. E. (2000). Dancing links. <i>arXiv:cs/0011047</i>.</li>
+  <li>Simonis, H. (2005). Sudoku as a constraint problem. <i>CP Workshop on Modelling and Reformulating Constraint Satisfaction Problems</i>.</li>
+  <li>Gomes, C. P., Selman, B., Crato, N., &amp; Kautz, H. (2000). Heavy-tailed phenomena in satisfiability and constraint satisfaction problems. <i>Journal of Automated Reasoning</i>, 24(1–2), 67–100.</li>
+  <li>McGuire, G., Tugemann, B., &amp; Civario, G. (2014). There is no 16-clue Sudoku: solving the Sudoku minimum number of clues problem via hitting set enumeration. <i>Experimental Mathematics</i>, 23(2), 190–217.</li>
+  <li>Russell, S., &amp; Norvig, P. (2020). <i>Artificial Intelligence: A Modern Approach</i> (4th ed.), ch. 6: Constraint Satisfaction Problems. Pearson.</li>
+</ol>
+
+<footer>پروژهٔ پالس — گزارش تولیدشده از داده‌های بنچمارک · همهٔ اعداد از <code>challenge1_engine_compare.json</code> مشتق شده‌اند</footer>
+
+</article>
+</body>
+</html>

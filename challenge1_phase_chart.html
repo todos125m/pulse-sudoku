@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>چالش ۱ — گذار فاز پالس: Baseline در برابر Unique</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Segoe UI',Tahoma,sans-serif;
+    background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+    min-height:100vh;color:#fff;padding:2rem 1.25rem 3rem;
+    display:flex;flex-direction:column;align-items:center;
+  }
+  h1{font-size:1.7rem;color:#a78bfa;text-shadow:0 0 20px #7c3aed66;text-align:center}
+  .subtitle{font-size:.88rem;color:#94a3b8;margin:.45rem 0 1.6rem;text-align:center;line-height:1.7}
+  .wrap{
+    background:rgba(255,255,255,.05);border:1px solid rgba(167,139,250,.3);
+    border-radius:16px;padding:1.4rem 1.4rem 1.1rem;width:100%;max-width:960px;
+    backdrop-filter:blur(10px);box-shadow:0 8px 32px rgba(0,0,0,.4);margin-bottom:1.3rem;
+  }
+  .wrap h2{font-size:1.02rem;color:#c4b5fd;font-weight:600;margin-bottom:.2rem}
+  .hint{font-size:.75rem;color:#7d8aa0;margin-bottom:.9rem}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  .cards{display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center;margin-bottom:1.4rem;max-width:960px}
+  .card{
+    background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.35);
+    border-radius:10px;padding:.65rem 1.05rem;text-align:center;min-width:128px;flex:1 1 128px
+  }
+  .card .v{font-size:1.3rem;font-weight:700;color:#a78bfa;font-variant-numeric:tabular-nums}
+  .card .l{font-size:.71rem;color:#94a3b8;margin-top:3px;line-height:1.5}
+  .legend{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:.5rem}
+  .legend button{
+    background:transparent;border:1px solid rgba(255,255,255,.13);color:#cbd5e1;
+    font:inherit;font-size:.76rem;padding:.28rem .6rem;border-radius:7px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:.4rem;transition:.15s;
+  }
+  .legend button:hover{border-color:rgba(167,139,250,.6)}
+  .legend button.off{opacity:.35;text-decoration:line-through}
+  .legend i{width:16px;height:3px;border-radius:2px;display:inline-block}
+  .notes{font-size:.76rem;color:#7d8aa0;max-width:960px;line-height:1.85;text-align:justify}
+  .notes b{color:#a5b4cb;font-weight:600}
+  .tt{
+    position:fixed;pointer-events:none;z-index:50;background:#161329;border:1px solid rgba(167,139,250,.5);
+    border-radius:8px;padding:.5rem .65rem;font-size:.75rem;line-height:1.7;color:#e2e8f0;
+    box-shadow:0 10px 26px rgba(0,0,0,.55);opacity:0;transition:opacity .1s;white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .tt.on{opacity:1}
+  .tt .k{color:#94a3b8}
+</style>
+</head>
+<body>
+
+<h1>📊 چالش ۱ — گذار فاز حل‌کنندهٔ پالس</h1>
+<p class="subtitle">
+  هر دو مجموعه‌داده روی یک نمودار لگاریتمی · موتور بیت‌ماسک + Naked Single + MRV<br>
+  ۱۹۰۰ اجرا: ۱۵۰۰ حل در حالت Baseline + ۴۰۰ پازل کمینه در حالت Unique
+</p>
+
+<div class="cards" id="cards"></div>
+
+<div class="wrap">
+  <h2>الف) منحنی گذار فاز — محور عمودی لگاریتمی</h2>
+  <p class="hint">
+    محور افقی تعداد سرنخ (givens)، محور عمودی «گره‌های جست‌وجو» (nodes).
+    روی هر نقطه بایست تا مقدار دقیق را ببینی؛ روی راهنمای پایین کلیک کن تا سری‌ها خاموش/روشن شوند.
+  </p>
+  <svg id="chartMain" viewBox="0 0 900 430" role="img"
+       aria-label="نمودار لگاریتمی گره‌های جست‌وجو بر حسب تعداد سرنخ در دو حالت Baseline و Unique"></svg>
+  <div class="legend" id="legend"></div>
+</div>
+
+<div class="wrap">
+  <h2>ب) نمای نزدیک سبدهای یکتاجواب (۲۱ تا ۲۷ سرنخ)</h2>
+  <p class="hint">هر سبد: میانه، صدک ۹۰ و بیشینه. عدد زیر هر سبد تعداد نمونهٔ آن سبد است.</p>
+  <svg id="chartZoom" viewBox="0 0 900 340" role="img"
+       aria-label="نمودار ستونی میانه و صدک ۹۰ و بیشینه در سبدهای یکتاجواب"></svg>
+</div>
+
+<div class="wrap">
+  <h2>ج) توزیع پازل‌های کمینهٔ یکتاجواب</h2>
+  <p class="hint">۴۰۰ حفر حریصانهٔ امن؛ خط‌چین، میانگین وزن‌دار تعداد سرنخ (۲۴٫۳۸) را نشان می‌دهد.</p>
+  <svg id="chartHist" viewBox="0 0 900 300" role="img"
+       aria-label="هیستوگرام توزیع تعداد سرنخ پازل‌های کمینه یکتاجواب"></svg>
+</div>
+
+<p class="notes">
+  <b>منبع داده:</b> <code>challenge1_clean_metrics.json</code> و <code>challenge1_unique_metrics.json</code> —
+  همان اعداد خام، بدون هیچ ویرایش دستی. این صفحه هیچ کتابخانهٔ خارجی بار نمی‌کند.
+  <br>
+  <b>متریک:</b> «nodes» تعداد گره‌های جست‌وجو است که واقعاً وارد شده‌اند (نام قدیمی آن backtracks بود).
+  سقف هر حل ۵۰۰۰۰ گره؛ رسیدن به سقف یعنی «نامعلوم» و در Baseline دقیقاً یک پازل ۱۷ سرنخی به آن خورد
+  (دروغ‌گویی رایج این است که آن را چندجوابی بشماریم).
+  <br>
+  <b>تفاوت دو حالت:</b> Baseline سرنخ‌ها را تصادفی حذف می‌کند، پس پازل‌ها می‌توانند چندجوابی باشند و
+  انفجار جست‌وجو در ۱۸ تا ۲۰ سرنخ از همین می‌آید؛ Unique فقط حذفی را می‌پذیرد که پازل دقیقاً یک جواب
+  داشته باشد، پس همهٔ پازل‌ها در نوار باریک ۲۱ تا ۲۷ سرنخ می‌افتند و «دیوار»ی که می‌مانَد دُم چاق سبدهای
+  ۲۳ و ۲۴ است، نه یک قلهٔ واحد.
+  <br>
+  <b>صداقت آماری:</b> سبد ۲۱ تنها یک نمونه و سبد ۲۲ هشت نمونه دارد؛ پرش p90 در ۲۳ (۲۷۴) با n=۶۹ به‌اندازهٔ
+  کافی محکم است، اما افت آن در ۲۲ را نباید روند خواند.
+</p>
+
+<div class="tt" id="tt"></div>
+
+<script>
+'use strict';
+
+/* ───────────── دادهٔ خام ───────────── */
+// [givens, median, p90, max, mean, trials]
+const BASELINE = [
+  [10,  35,  39,    622,  42, 100],
+  [12,  33,  38,    128,  36, 100],
+  [15,  29,  35,    173,  32, 100],
+  [17,  26,  32,  50000, 530, 100],
+  [18,  24,  44,  11279, 181, 100],
+  [20,  22,  46,   4817,  91, 100],
+  [22,  20,  44,   1910,  54, 100],
+  [24,  16,  28,   1159,  36, 100],
+  [26,  14,  26,     86,  18, 100],
+  [28,  11,  17,    213,  15, 100],
+  [30,   8,  13,     52,   9, 100],
+  [35,   3,   8,     10,   4, 100],
+  [40,   2,   4,      9,   3, 100],
+  [45,   1,   2,      3,   1, 100],
+  [50,   1,   2,      2,   1, 100],
+];
+const UNIQUE = [
+  [21,  47,  47,   47,  47,   1],
+  [22, 117, 199,  247, 114,   8],
+  [23,  41, 274, 1057, 118,  69],
+  [24,  21, 121, 1029,  55, 146],
+  [25,  14,  51,  243,  25, 124],
+  [26,  19,  59,  291,  33,  41],
+  [27,  15,  44,   51,  19,  11],
+];
+const TOTAL_UNIQUE = UNIQUE.reduce((s, r) => s + r[5], 0);
+const MEAN_GIVENS = UNIQUE.reduce((s, r) => s + r[0] * r[5], 0) / TOTAL_UNIQUE;
+const CAP = 50000;
+
+const C = {
+  grid: 'rgba(255,255,255,.10)',
+  axis: '#94a3b8',
+  tick: '#7d8aa0',
+  baseMedian: '#60a5fa',
+  baseP90: '#a78bfa',
+  baseMax: '#4c1d95',
+  uniMedian: '#fbbf24',
+  uniP90: '#f97316',
+  uniMax: '#ef4444',
+  band: 'rgba(167,139,250,.10)',
+};
+
+const fmt = (v) => v.toLocaleString('en-US');
+const NS = 'http://www.w3.org/2000/svg';
+
+function el(tag, attrs, text) {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* ───────────── مقیاس‌ها ───────────── */
+// y0 = پایین کادر، y1 = بالای کادر؛ مقدار بزرگ‌تر باید بالاتر بیفتد
+function logScale(lo, hi, y0, y1) {
+  const a = Math.log10(lo), b = Math.log10(hi);
+  return (v) => y0 + ((Math.log10(Math.max(v, lo)) - a) / (b - a)) * (y1 - y0);
+}
+function linScale(d0, d1, r0, r1) {
+  return (v) => r0 + ((v - d0) / (d1 - d0)) * (r1 - r0);
+}
+
+/* ───────────── tooltip ───────────── */
+const tt = document.getElementById('tt');
+function bindTip(node, html) {
+  node.style.cursor = 'crosshair';
+  node.addEventListener('mousemove', (e) => {
+    tt.innerHTML = html;
+    tt.classList.add('on');
+    const pad = 14;
+    let x = e.clientX + pad, y = e.clientY + pad;
+    const r = tt.getBoundingClientRect();
+    if (x + r.width > innerWidth - 8) x = e.clientX - r.width - pad;
+    if (y + r.height > innerHeight - 8) y = e.clientY - r.height - pad;
+    tt.style.left = x + 'px';
+    tt.style.top = y + 'px';
+  });
+  node.addEventListener('mouseleave', () => tt.classList.remove('on'));
+}
+
+/* ───────────── الف) نمودار اصلی ───────────── */
+const SERIES = [
+  { key: 'baseMedian', label: 'Baseline — میانه', src: BASELINE, pick: (r) => r[1], color: C.baseMedian, dash: '' },
+  { key: 'baseP90',    label: 'Baseline — صدک ۹۰', src: BASELINE, pick: (r) => r[2], color: C.baseP90, dash: '' },
+  { key: 'baseMax',    label: 'Baseline — بیشینه', src: BASELINE, pick: (r) => r[3], color: C.baseMax, dash: '3 4' },
+  { key: 'uniMedian',  label: 'Unique — میانه',  src: UNIQUE,   pick: (r) => r[1], color: C.uniMedian, dash: '7 4' },
+  { key: 'uniP90',     label: 'Unique — صدک ۹۰', src: UNIQUE,   pick: (r) => r[2], color: C.uniP90, dash: '7 4' },
+  { key: 'uniMax',     label: 'Unique — بیشینه', src: UNIQUE,   pick: (r) => r[3], color: C.uniMax, dash: '2 4' },
+];
+const hidden = new Set();
+
+function drawMain() {
+  const svg = document.getElementById('chartMain');
+  svg.innerHTML = '';
+  const W = 900, H = 430, L = 62, R = 18, T = 26, B = 58;
+  const x = linScale(10, 50, R, W - L);   // RTL: محور افقی از چپ ۱۰ به راست ۵۰
+  const y = logScale(1, CAP * 1.05, H - B, T);
+
+  // نوار پازل‌های کمینه
+  const bx0 = x(20.5), bx1 = x(27.5);
+  svg.appendChild(el('rect', {
+    x: Math.min(bx0, bx1), y: T, width: Math.abs(bx1 - bx0), height: H - B - T,
+    fill: C.band, stroke: 'rgba(167,139,250,.35)', 'stroke-dasharray': '4 4',
+  }));
+  const bandLabel = el('text', {
+    x: (bx0 + bx1) / 2, y: T - 8, fill: '#c4b5fd', 'font-size': 11, 'text-anchor': 'middle',
+  }, 'پازل‌های کمینهٔ یکتاجواب');
+  svg.appendChild(bandLabel);
+
+  // خطوط شبکه و برچسب محور عمودی
+  const yTicks = [1, 10, 100, 1000, 10000, CAP];
+  yTicks.forEach((v) => {
+    const yy = y(v);
+    svg.appendChild(el('line', {
+      x1: L, x2: W - L, y1: yy, y2: yy,
+      stroke: C.grid, 'stroke-width': 1, 'stroke-dasharray': v === CAP ? '6 4' : '2 5',
+    }));
+    svg.appendChild(el('text', {
+      x: L - 10, y: yy + 4, fill: v === CAP ? '#b91c1c' : C.tick,
+      'font-size': 10.5, 'text-anchor': 'end',
+    }, v === CAP ? 'سقف ۵۰k' : fmt(v)));
+  });
+
+  // محور افقی
+  svg.appendChild(el('line', { x1: L, x2: W - L, y1: H - B, y2: H - B, stroke: C.axis, 'stroke-width': 1 }));
+  BASELINE.forEach((r) => {
+    const xx = x(r[0]);
+    svg.appendChild(el('line', { x1: xx, x2: xx, y1: H - B, y2: H - B + 5, stroke: C.axis }));
+    svg.appendChild(el('text', {
+      x: xx, y: H - B + 19, fill: '#cbd5e1', 'font-size': 10.5, 'text-anchor': 'middle',
+    }, r[0]));
+  });
+  svg.appendChild(el('text', {
+    x: (L + W - L) / 2, y: H - B + 42, fill: C.tick, 'font-size': 12, 'text-anchor': 'middle',
+  }, 'تعداد سرنخ (givens)'));
+  svg.appendChild(el('text', {
+    x: 16, y: (T + H - B) / 2, fill: C.tick, 'font-size': 12, 'text-anchor': 'middle',
+    transform: 'rotate(-90 16 ' + ((T + H - B) / 2) + ')',
+  }, 'گره‌های جست‌وجو (nodes، لگاریتمی)'));
+
+  // سری‌ها
+  SERIES.forEach((s) => {
+    if (hidden.has(s.key)) return;
+    const pts = s.src.map((r) => [x(r[0]), y(s.pick(r))]);
+    svg.appendChild(el('polyline', {
+      points: pts.map((p) => p.join(',')).join(' '),
+      fill: 'none', stroke: s.color, 'stroke-width': s.key === 'baseMax' || s.key === 'uniMax' ? 1.4 : 2.2,
+      'stroke-dasharray': s.dash, 'stroke-linejoin': 'round', 'stroke-linecap': 'round',
+      opacity: s.key === 'baseMax' || s.key === 'uniMax' ? 0.75 : 1,
+    }));
+    s.src.forEach((r, i) => {
+      const isUni = s.key.startsWith('uni');
+      const cx = pts[i][0], cy = pts[i][1];
+      const shape = isUni
+        ? el('rect', { x: cx - 3.4, y: cy - 3.4, width: 6.8, height: 6.8, fill: s.color, stroke: '#1b1830', 'stroke-width': 1 })
+        : el('circle', { cx, cy, r: 3.6, fill: s.color, stroke: '#1b1830', 'stroke-width': 1 });
+      const hit = el('circle', { cx, cy, r: 10, fill: 'transparent' });
+      bindTip(hit,
+        '<div class="k">' + s.label + '</div>' +
+        '<div>سرنخ: <b>' + r[0] + '</b></div>' +
+        '<div>nodes: <b>' + fmt(s.pick(r)) + '</b></div>' +
+        '<div class="k">میانگین: ' + fmt(r[4]) + '</div>' +
+        '<div class="k">تعداد نمونه: ' + r[5] + '</div>');
+      svg.appendChild(shape);
+      svg.appendChild(hit);
+    });
+  });
+}
+
+/* راهنما + کلید خاموش/روشن */
+function buildLegend() {
+  const box = document.getElementById('legend');
+  const frag = document.createDocumentFragment();
+  SERIES.forEach((s) => {
+    const b = document.createElement('button');
+    b.innerHTML = '<i style="background:' + s.color + '"></i>' + s.label;
+    b.addEventListener('click', () => {
+      hidden.has(s.key) ? hidden.delete(s.key) : hidden.add(s.key);
+      b.classList.toggle('off', hidden.has(s.key));
+      drawMain();
+    });
+    frag.appendChild(b);
+  });
+  box.appendChild(frag);
+}
+
+/* ───────────── ب) نمای نزدیک ───────────── */
+function drawZoom() {
+  const svg = document.getElementById('chartZoom');
+  const W = 900, H = 340, L = 62, R = 14, T = 22, B = 54;
+  const y = logScale(1, 1200, H - B, T);
+  const bandW = (W - L - R) / UNIQUE.length;
+
+  [1, 10, 100, 1000].forEach((v) => {
+    const yy = y(v);
+    svg.appendChild(el('line', { x1: L, x2: W - R, y1: yy, y2: yy, stroke: C.grid, 'stroke-dasharray': '2 5' }));
+    svg.appendChild(el('text', { x: L - 10, y: yy + 4, fill: C.tick, 'font-size': 10.5, 'text-anchor': 'end' }, fmt(v)));
+  });
+
+  const metrics = [
+    { m: 1, label: 'میانه', color: C.uniMedian },
+    { m: 2, label: 'صدک ۹۰', color: C.uniP90 },
+    { m: 3, label: 'بیشینه', color: C.uniMax },
+  ];
+  const barW = (bandW * 0.68) / metrics.length;
+
+  UNIQUE.forEach((r, i) => {
+    const cx = L + i * bandW + bandW / 2;
+    metrics.forEach((mt, k) => {
+      const v = r[mt.m];
+      const yTop = y(v), yBase = H - B;
+      const bx = cx - (metrics.length * barW) / 2 + k * barW + 1;
+      const h = Math.max(1, yBase - yTop);
+      const rect = el('rect', {
+        x: bx, y: yTop, width: barW - 2, height: h, rx: 2.5,
+        fill: mt.color, opacity: 0.85,
+      });
+      bindTip(rect,
+        '<div class="k">' + mt.label + ' — ' + r[0] + ' سرنخ</div>' +
+        '<div>nodes: <b>' + fmt(v) + '</b></div>' +
+        '<div class="k">میانگین: ' + fmt(r[4]) + '</div>' +
+        '<div class="k">تعداد نمونه: ' + r[5] + '</div>');
+      svg.appendChild(rect);
+      if (v > 1) {
+        svg.appendChild(el('text', {
+          x: bx + (barW - 2) / 2, y: yTop - 5, fill: mt.color,
+          'font-size': 9, 'text-anchor': 'middle',
+        }, fmt(v)));
+      }
+    });
+    svg.appendChild(el('text', {
+      x: cx, y: H - B + 18, fill: '#cbd5e1', 'font-size': 11, 'text-anchor': 'middle',
+    }, r[0]));
+    svg.appendChild(el('text', {
+      x: cx, y: H - B + 33, fill: '#64748b', 'font-size': 9.5, 'text-anchor': 'middle',
+    }, 'n=' + r[5]));
+  });
+
+  // راهنمای رنگ
+  metrics.forEach((mt, k) => {
+    const gx = L + 6 + k * 104;
+    svg.appendChild(el('rect', { x: gx, y: T - 14, width: 10, height: 10, rx: 2, fill: mt.color }));
+    svg.appendChild(el('text', { x: gx + 15, y: T - 5, fill: '#94a3b8', 'font-size': 10.5 }, mt.label));
+  });
+
+  svg.appendChild(el('line', { x1: L, x2: W - R, y1: H - B, y2: H - B, stroke: C.axis }));
+  svg.appendChild(el('text', {
+    x: (L + W - R) / 2, y: H - 4, fill: C.tick, 'font-size': 11, 'text-anchor': 'middle',
+  }, 'سبد تعداد سرنخ — محور عمودی لگاریتمی (nodes)'));
+}
+
+/* ───────────── ج) هیستوگرام ───────────── */
+function drawHist() {
+  const svg = document.getElementById('chartHist');
+  const W = 900, H = 300, L = 52, R = 14, T = 24, B = 52;
+  const maxN = Math.max(...UNIQUE.map((r) => r[5]));
+  const y = linScale(0, maxN * 1.15, H - B, T);
+  const bandW = (W - L - R) / UNIQUE.length;
+
+  [0, 50, 100, 150].filter((v) => v <= maxN * 1.15).forEach((v) => {
+    const yy = y(v);
+    svg.appendChild(el('line', { x1: L, x2: W - R, y1: yy, y2: yy, stroke: C.grid, 'stroke-dasharray': '2 5' }));
+    svg.appendChild(el('text', { x: L - 10, y: yy + 4, fill: C.tick, 'font-size': 10.5, 'text-anchor': 'end' }, v));
+  });
+
+  UNIQUE.forEach((r, i) => {
+    const cx = L + i * bandW + bandW / 2;
+    const n = r[5];
+    const bw = bandW * 0.52;
+    const rect = el('rect', {
+      x: cx - bw / 2, y: y(n), width: bw, height: Math.max(1, H - B - y(n)), rx: 4,
+      fill: 'rgba(167,139,250,.7)', stroke: '#a78bfa', 'stroke-width': 1.2,
+    });
+    bindTip(rect,
+      '<div class="k">سبد ' + r[0] + ' سرنخ</div>' +
+      '<div>تعداد: <b>' + n + '</b> از ' + TOTAL_UNIQUE + '</div>' +
+      '<div class="k">' + (100 * n / TOTAL_UNIQUE).toFixed(1) + '٪</div>');
+    svg.appendChild(rect);
+    svg.appendChild(el('text', {
+      x: cx, y: y(n) - 6, fill: '#c4b5fd', 'font-size': 10.5, 'text-anchor': 'middle',
+    }, n));
+    svg.appendChild(el('text', {
+      x: cx, y: H - B + 18, fill: '#cbd5e1', 'font-size': 11, 'text-anchor': 'middle',
+    }, r[0]));
+  });
+
+  // میانگین وزن‌دار
+  const first = UNIQUE[0][0], step = 1;
+  const mx = L + ((MEAN_GIVENS - first) / step) * bandW + bandW / 2;
+  svg.appendChild(el('line', {
+    x1: mx, x2: mx, y1: T - 4, y2: H - B, stroke: '#fbbf24',
+    'stroke-width': 1.6, 'stroke-dasharray': '5 4',
+  }));
+  svg.appendChild(el('text', {
+    x: mx + 6, y: T + 8, fill: '#fbbf24', 'font-size': 10.5, 'text-anchor': 'start',
+  }, 'میانگین ' + MEAN_GIVENS.toFixed(2)));
+
+  svg.appendChild(el('line', { x1: L, x2: W - R, y1: H - B, y2: H - B, stroke: C.axis }));
+  svg.appendChild(el('text', {
+    x: (L + W - R) / 2, y: H - 4, fill: C.tick, 'font-size': 11, 'text-anchor': 'middle',
+  }, 'تعداد سرنخ پازل کمینه — محور عمودی: تعداد پازل'));
+}
+
+/* ───────────── کارت‌های خلاصه ───────────── */
+document.getElementById('cards').innerHTML = [
+  ['۱۸–۲۰', 'قلهٔ Baseline (p90 = ۴۴–۴۶)'],
+  ['۵۰٫۰۰۰', 'بیشینهٔ Baseline در ۱۷ سرنخ (سقف)'],
+  [MEAN_GIVENS.toFixed(2), 'میانگین سرنخ پازل کمینه'],
+  ['۱۰۵۷', 'بیشینهٔ Unique — سبد ۲۳'],
+  ['۱۵۰۰ + ۴۰۰', 'اجرا در دو حالت'],
+].map(([v, l]) => '<div class="card"><div class="v">' + v + '</div><div class="l">' + l + '</div></div>').join('');
+
+drawMain();
+buildLegend();
+drawZoom();
+drawHist();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+[
+  {
+    "N": 16,
+    "buildTime": 26,
+    "buildAttempts": 319,
+    "solveTime": 5,
+    "solveAttempts": 102,
+    "solveSucess": true,
+    "verifyResult": "VALID",
+    "conflictCount": 0
+  },
+  {
+    "N": 25,
+    "buildTime": 95713,
+    "buildAttempts": 622395,
+    "solveTime": 22,
+    "solveAttempts": 264,
+    "solveSucess": true,
+    "verifyResult": "VALID",
+    "conflictCount": 0
+  }
+]

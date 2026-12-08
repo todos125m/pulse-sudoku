@@ -1,0 +1,3022 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقایسهٔ موتور — MRV در برابر فیل‌وار ← رُخ‌وار</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Segoe UI',Tahoma,sans-serif;
+    background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+    min-height:100vh;color:#fff;padding:2rem 1.25rem 3rem;
+    display:flex;flex-direction:column;align-items:center;
+  }
+  h1{font-size:1.65rem;color:#a78bfa;text-shadow:0 0 20px #7c3aed66;text-align:center}
+  .subtitle{font-size:.88rem;color:#94a3b8;margin:.45rem 0 1.6rem;text-align:center;line-height:1.75}
+  .subtitle b{color:#c4b5fd}
+  .wrap{
+    background:rgba(255,255,255,.05);border:1px solid rgba(167,139,250,.3);
+    border-radius:16px;padding:1.4rem 1.4rem 1.1rem;width:100%;max-width:960px;
+    backdrop-filter:blur(10px);box-shadow:0 8px 32px rgba(0,0,0,.4);margin-bottom:1.3rem;
+  }
+  .wrap h2{font-size:1.02rem;color:#c4b5fd;font-weight:600;margin-bottom:.2rem}
+  .hint{font-size:.75rem;color:#7d8aa0;margin-bottom:.9rem;line-height:1.7}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  .cards{display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center;margin-bottom:1.4rem;max-width:960px}
+  .card{
+    background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.35);
+    border-radius:10px;padding:.65rem 1.05rem;text-align:center;min-width:136px;flex:1 1 136px
+  }
+  .card .v{font-size:1.22rem;font-weight:700;color:#a78bfa;font-variant-numeric:tabular-nums}
+  .card .l{font-size:.71rem;color:#94a3b8;margin-top:3px;line-height:1.55}
+  .legend{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.7rem}
+  .legend button{
+    background:transparent;border:1px solid rgba(255,255,255,.13);color:#cbd5e1;
+    font:inherit;font-size:.74rem;padding:.26rem .58rem;border-radius:7px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:.4rem;transition:.15s;
+  }
+  .legend button:hover{border-color:rgba(167,139,250,.6)}
+  .legend button.off{opacity:.35;text-decoration:line-through}
+  .legend i{width:16px;height:3px;border-radius:2px;display:inline-block}
+  .notes{font-size:.76rem;color:#7d8aa0;max-width:960px;line-height:1.9;text-align:justify}
+  .notes b{color:#a5b4cb;font-weight:600}
+  .notes code{color:#c4b5fd;font-size:.74rem}
+  .notes li{margin-inline-start:1.1rem}
+  .tt{
+    position:fixed;pointer-events:none;z-index:50;background:#161329;border:1px solid rgba(167,139,250,.5);
+    border-radius:8px;padding:.5rem .65rem;font-size:.75rem;line-height:1.7;color:#e2e8f0;
+    box-shadow:0 10px 26px rgba(0,0,0,.55);opacity:0;transition:opacity .1s;white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .tt.on{opacity:1}
+  .tt .k{color:#94a3b8}
+</style>
+</head>
+<body>
+
+<h1>⚙️ مقایسهٔ دو موتور انتخاب خانه</h1>
+<p class="subtitle">
+  موتور قدیم: کمترین کاندید (MRV) · موتور جدید: MRV ← فیل‌وار ← رُخ‌وار<br>
+  ۴۰۰ پازل کمینهٔ یکتاجواب، هر دو موتور روی <b>همان جدول</b> · متریک: گره‌های وارد‌شده (nodes)<br>
+  محور عمودی لگاریتمی است و در جهت درست: مقدار بیشتر، بالاتر.
+</p>
+
+<div class="cards" id="cards"></div>
+
+<div class="wrap">
+  <h2>الف) هزینهٔ جست‌وجو به‌ازای هر سبد سرنخ</h2>
+  <p class="hint">
+    میانه و صدک ۹۰ با خط ضخیم، بیشینه با خط‌چین نازک. مربع = موتور جدید، دایره = موتور قدیم.
+    روی هر نقطه بایست تا مقدار دقیق را ببینی؛ راهنمای پایین سری‌ها را خاموش/روشن می‌کند.
+  </p>
+  <svg id="chartMain" viewBox="0 0 900 440" role="img"
+       aria-label="نمودار لگاریتمی گره‌های جست‌وجو بر حسب سبد سرنخ برای دو موتور"></svg>
+  <div class="legend" id="legend"></div>
+</div>
+
+<div class="wrap">
+  <h2>ب) درصد کاهش هزینه در هر سبد</h2>
+  <p class="hint">ستون‌های بالای صفر = بهبود؛ ستون زیر صفر یعنی موتور جدید بدتر بوده. عدد بالای ستون، درصد است.</p>
+  <svg id="chartGain" viewBox="0 0 900 320" role="img"
+       aria-label="نمودار ستونی درصد کاهش میانگین و صدک ۹۰ گره‌ها در هر سبد"></svg>
+</div>
+
+<div class="wrap">
+  <h2>ج) تعداد نمونهٔ هر سبد</h2>
+  <p class="hint">سبد ۲۱ فقط یک نمونه دارد؛ نتیجه‌گیری از آن را نباید جدی گرفت.</p>
+  <svg id="chartTrials" viewBox="0 0 900 240" role="img"
+       aria-label="هیستوگرام تعداد پازل در هر سبد سرنخ"></svg>
+</div>
+
+<p class="notes">
+  <b>منبع داده:</b> <code>challenge1_engine_compare.json</code> — همان اعداد خام، بدون ویرایش دستی.
+  این صفحه هیچ کتابخانهٔ خارجی بار نمی‌کند.
+  <br>
+  <b>چرا مقایسه منصفانه است:</b> پازل‌ها با موتور قدیم حفر شده‌اند و سپس هر دو موتور دقیقاً روی همان ۴۰۰
+  جدول اجرا شده‌اند؛ پس اختلاف nodes فقط از ترتیب انتخاب خانه می‌آید، نه از نمونهٔ متفاوت.
+  بذر همان <code>SEED+1</code> مجموعهٔ چالش ۱ است.
+  <br>
+  <b>نتیجه:</b> روی پنجرهٔ گذار فاز (۲۳ تا ۲۵ سرنخ، n=۳۳۹) میانگین از ۵۷ به ۲۷ گره می‌رسد؛
+  اما بهبود <b>یکنوا نیست</b>:
+  <ul>
+    <li>سبد ۲۵ در میانگین فقط ۲۰٪ بهتر شد و بیشینه‌اش از ۲۴۳ به ۲۹۷ <b>بدتر</b> شد.</li>
+    <li>بیشینه به یک پازل حساس است (۱۰۵۷ → ۲۹۷ عمدتاً یعنی همان یک مورد)؛ صدک ۹۰ معیار پایدارتر است.</li>
+    <li>در ۴۰۰ پازل، نتیجهٔ منطقی هیچ‌جا تغییر نکرد (۰ اختلاف در حل‌شدن/اعتبار) — هیوریستیک فقط هزینه را کم می‌کند.</li>
+  </ul>
+  <b>تفاوت با گزارش آزمایشی:</b> آن آزمون روی ۱۲۰ پازل تولیدشده با مولد دیگر بود و ۳۳٪ کاهش می‌داد؛
+  روی مجموعهٔ رسمی ۴۰۰تایی، کاهش میانگین در همان پنجره ۵۲٫۶٪ است. عدد بهتر، ولی دلیلش تفاوت نمونه است،
+  نه بهتر شدن موتور — این دو عدد را نباید در یک جدول گذاشت.
+  <br>
+  <b>اصلاح محور:</b> در <code>challenge1_phase_chart.html</code> تابع مقیاس لگاریتمی برعکس بود و مقدار
+  بزرگ‌تر پایین‌تر رسم می‌شد؛ اینجا <code>logY</code> صریحاً از پایین به بالا زیاد می‌شود.
+</p>
+
+<div class="tt" id="tt"></div>
+
+<script>
+'use strict';
+
+const DATA = {
+  "engine": {
+    "legacy": "mrv",
+    "candidate": "guided"
+  },
+  "metric": "nodes (پازل‌های وارد‌شده)",
+  "seed": 20261121,
+  "trials": 400,
+  "cap": 50000,
+  "buckets": [
+    {
+      "givens": 21,
+      "trials": 1,
+      "mrv": {
+        "mean": 47,
+        "median": 47,
+        "p90": 47,
+        "max": 47
+      },
+      "guided": {
+        "mean": 25,
+        "median": 25,
+        "p90": 25,
+        "max": 25
+      },
+      "reductionPct": {
+        "mean": 46.8,
+        "median": 46.8,
+        "p90": 46.8,
+        "max": 46.8
+      },
+      "capped": 0,
+      "mismatchedOutcome": 0
+    },
+    {
+      "givens": 22,
+      "trials": 8,
+      "mrv": {
+        "mean": 114,
+        "median": 117,
+        "p90": 199,
+        "max": 247
+      },
+      "guided": {
+        "mean": 67,
+        "median": 36,
+        "p90": 177,
+        "max": 222
+      },
+      "reductionPct": {
+        "mean": 41.2,
+        "median": 69.2,
+        "p90": 11.1,
+        "max": 10.1
+      },
+      "capped": 0,
+      "mismatchedOutcome": 0
+    },
+    {
+      "givens": 23,
+      "trials": 69,
+      "mrv": {
+        "mean": 118,
+        "median": 41,
+        "p90": 274,
+        "max": 1057
+      },
+      "guided": {
+        "mean": 39,
+        "median": 24,
+        "p90": 82,
+        "max": 290
+      },
+      "reductionPct": {
+        "mean": 66.9,
+        "median": 41.5,
+        "p90": 70.1,
+        "max": 72.6
+      },
+      "capped": 0,
+      "mismatchedOutcome": 0
+    },
+    {
+      "givens": 24,
+      "trials": 146,
+      "mrv": {
+        "mean": 55,
+        "median": 21,
+        "p90": 121,
+        "max": 1029
+      },
+      "guided": {
+        "mean": 26,
+        "median": 14,
+        "p90": 58,
+        "max": 224
+      },
+      "reductionPct": {
+        "mean": 52.7,
+        "median": 33.3,
+        "p90": 52.1,
+        "max": 78.2
+      },
+      "capped": 0,
+      "mismatchedOutcome": 0
+    },
+    {
+      "givens": 25,
+      "trials": 124,
+      "mrv": {
+        "mean": 25,
+        "median": 14,
+        "p90": 51,
+        "max": 243
+      },
+      "guided": {
+        "mean": 20,
+        "median": 11,
+        "p90": 41,
+        "max": 297
+      },
+      "reductionPct": {
+        "mean": 20,
+        "median": 21.4,
+        "p90": 19.6,
+        "max": -22.2
+      },
+      "capped": 0,
+      "mismatchedOutcome": 0
+    },
+    {
+      "givens": 26,
+      "trials": 41,
+      "mrv": {
+        "mean": 33,
+        "median": 19,
+        "p90": 59,
+        "max": 291
+      },
+      "guided": {
+        "mean": 18,
+        "median": 14,
+        "p90": 34,
+        "max": 91
+      },
+      "reductionPct": {
+        "mean": 45.5,
+        "median": 26.3,
+        "p90": 42.4,
+        "max": 68.7
+      },
+      "capped": 0,
+      "mismatchedOutcome": 0
+    },
+    {
+      "givens": 27,
+      "trials": 11,
+      "mrv": {
+        "mean": 19,
+        "median": 15,
+        "p90": 44,
+        "max": 51
+      },
+      "guided": {
+        "mean": 11,
+        "median": 10,
+        "p90": 18,
+        "max": 29
+      },
+      "reductionPct": {
+        "mean": 42.1,
+        "median": 33.3,
+        "p90": 59.1,
+        "max": 43.1
+      },
+      "capped": 0,
+      "mismatchedOutcome": 0
+    }
+  ],
+  "overall": {
+    "trials": 400,
+    "mrv": {
+      "mean": 55,
+      "median": 19,
+      "p90": 128,
+      "max": 1057
+    },
+    "guided": {
+      "mean": 26,
+      "median": 14,
+      "p90": 55,
+      "max": 297
+    },
+    "reductionPct": {
+      "mean": 52.7,
+      "median": 26.3,
+      "p90": 57,
+      "max": 71.9
+    },
+    "capped": 0,
+    "mismatchedOutcome": 0
+  },
+  "window23to25": {
+    "trials": 339,
+    "mrv": {
+      "mean": 57,
+      "median": 19,
+      "p90": 128,
+      "max": 1057
+    },
+    "guided": {
+      "mean": 27,
+      "median": 14,
+      "p90": 57,
+      "max": 297
+    },
+    "reductionPct": {
+      "mean": 52.6,
+      "median": 26.3,
+      "p90": 55.5,
+      "max": 71.9
+    },
+    "capped": 0,
+    "mismatchedOutcome": 0
+  },
+  "pairs": [
+    {
+      "givens": 25,
+      "mrv": 50,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 29,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 6,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 23,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 243,
+      "guided": 49,
+      "capped": false
+    },
+    {
+      "givens": 27,
+      "mrv": 9,
+      "guided": 15,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 54,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 27,
+      "mrv": 44,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 55,
+      "guided": 47,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 29,
+      "guided": 21,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 41,
+      "guided": 98,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 38,
+      "guided": 37,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 21,
+      "guided": 2,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 31,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 4,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 30,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 19,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 6,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 15,
+      "guided": 30,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 8,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 90,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 170,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 8,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 12,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 30,
+      "guided": 3,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 8,
+      "guided": 34,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 16,
+      "guided": 24,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 3,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 29,
+      "guided": 24,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 27,
+      "guided": 16,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 7,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 15,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 27,
+      "mrv": 8,
+      "guided": 2,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 12,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 32,
+      "guided": 27,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 45,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 21,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 2,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 23,
+      "guided": 28,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 31,
+      "guided": 30,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 84,
+      "guided": 24,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 6,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 56,
+      "guided": 42,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 9,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 18,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 128,
+      "guided": 53,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 255,
+      "guided": 37,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 94,
+      "guided": 15,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 7,
+      "guided": 36,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 37,
+      "guided": 34,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 68,
+      "guided": 32,
+      "capped": false
+    },
+    {
+      "givens": 27,
+      "mrv": 17,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 37,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 22,
+      "mrv": 25,
+      "guided": 36,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 15,
+      "guided": 18,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 12,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 291,
+      "guided": 17,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 5,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 46,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 12,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 24,
+      "guided": 65,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 7,
+      "guided": 51,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 3,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 4,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 350,
+      "guided": 290,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 49,
+      "guided": 27,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 19,
+      "guided": 18,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 16,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 21,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 9,
+      "guided": 34,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 40,
+      "guided": 50,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 4,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 8,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 2,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 134,
+      "guided": 37,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 59,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 49,
+      "guided": 23,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 190,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 9,
+      "guided": 24,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 23,
+      "guided": 17,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 11,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 28,
+      "guided": 2,
+      "capped": false
+    },
+    {
+      "givens": 22,
+      "mrv": 12,
+      "guided": 16,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 6,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 277,
+      "guided": 88,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 46,
+      "guided": 20,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 69,
+      "guided": 77,
+      "capped": false
+    },
+    {
+      "givens": 22,
+      "mrv": 171,
+      "guided": 222,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 142,
+      "guided": 297,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 30,
+      "guided": 21,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 15,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 38,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 3,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 16,
+      "guided": 100,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 14,
+      "guided": 25,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 13,
+      "guided": 25,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 20,
+      "guided": 24,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 113,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 76,
+      "guided": 18,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 16,
+      "guided": 37,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 2,
+      "guided": 2,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 8,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 6,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 247,
+      "guided": 38,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 8,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 8,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 82,
+      "guided": 20,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 232,
+      "guided": 18,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 94,
+      "guided": 45,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 14,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 8,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 7,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 27,
+      "guided": 16,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 12,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 89,
+      "guided": 34,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 16,
+      "guided": 22,
+      "capped": false
+    },
+    {
+      "givens": 22,
+      "mrv": 178,
+      "guided": 157,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 6,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 7,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 163,
+      "guided": 17,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 249,
+      "guided": 199,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 270,
+      "guided": 17,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 9,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 13,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 1,
+      "guided": 1,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 10,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 5,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 28,
+      "guided": 25,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 68,
+      "guided": 78,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 50,
+      "guided": 65,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 7,
+      "guided": 20,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 26,
+      "guided": 29,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 18,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 5,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 24,
+      "guided": 48,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 9,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 1029,
+      "guided": 224,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 112,
+      "guided": 55,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 8,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 2,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 4,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 16,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 4,
+      "guided": 3,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 37,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 24,
+      "guided": 3,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 8,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 1,
+      "guided": 1,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 411,
+      "guided": 151,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 61,
+      "guided": 61,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 60,
+      "guided": 73,
+      "capped": false
+    },
+    {
+      "givens": 27,
+      "mrv": 21,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 6,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 12,
+      "guided": 43,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 23,
+      "guided": 15,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 12,
+      "guided": 42,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 4,
+      "guided": 23,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 14,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 98,
+      "guided": 25,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 8,
+      "guided": 26,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 17,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 18,
+      "guided": 29,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 4,
+      "guided": 3,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 85,
+      "guided": 113,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 6,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 21,
+      "mrv": 47,
+      "guided": 25,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 31,
+      "guided": 27,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 53,
+      "guided": 29,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 1049,
+      "guided": 50,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 273,
+      "guided": 40,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 21,
+      "guided": 19,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 128,
+      "guided": 30,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 36,
+      "guided": 32,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 17,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 27,
+      "mrv": 15,
+      "guided": 18,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 15,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 44,
+      "guided": 22,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 40,
+      "guided": 54,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 31,
+      "guided": 20,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 21,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 22,
+      "guided": 82,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 56,
+      "guided": 23,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 4,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 6,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 3,
+      "guided": 17,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 64,
+      "guided": 91,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 17,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 7,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 21,
+      "guided": 24,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 26,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 8,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 9,
+      "guided": 20,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 119,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 26,
+      "guided": 23,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 21,
+      "guided": 34,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 57,
+      "guided": 18,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 134,
+      "guided": 16,
+      "capped": false
+    },
+    {
+      "givens": 27,
+      "mrv": 6,
+      "guided": 3,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 5,
+      "guided": 17,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 28,
+      "guided": 37,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 160,
+      "guided": 62,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 7,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 22,
+      "mrv": 44,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 6,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 4,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 26,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 67,
+      "guided": 54,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 168,
+      "guided": 20,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 124,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 12,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 27,
+      "guided": 39,
+      "capped": false
+    },
+    {
+      "givens": 22,
+      "mrv": 170,
+      "guided": 43,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 53,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 1057,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 14,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 6,
+      "guided": 3,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 26,
+      "guided": 28,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 59,
+      "guided": 15,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 56,
+      "guided": 55,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 11,
+      "guided": 20,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 13,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 5,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 16,
+      "guided": 52,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 21,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 67,
+      "guided": 51,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 6,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 22,
+      "mrv": 63,
+      "guided": 15,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 23,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 222,
+      "guided": 141,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 53,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 27,
+      "mrv": 5,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 19,
+      "guided": 21,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 5,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 27,
+      "mrv": 27,
+      "guided": 17,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 48,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 5,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 12,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 27,
+      "mrv": 9,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 20,
+      "guided": 18,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 9,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 197,
+      "guided": 31,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 17,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 545,
+      "guided": 72,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 10,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 21,
+      "guided": 38,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 48,
+      "guided": 193,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 104,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 3,
+      "guided": 2,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 11,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 37,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 5,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 15,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 6,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 9,
+      "guided": 25,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 11,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 713,
+      "guided": 80,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 122,
+      "guided": 43,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 26,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 6,
+      "guided": 24,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 65,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 70,
+      "guided": 61,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 27,
+      "guided": 21,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 2,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 11,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 3,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 380,
+      "guided": 39,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 38,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 34,
+      "guided": 3,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 79,
+      "guided": 60,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 114,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 190,
+      "guided": 80,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 39,
+      "guided": 17,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 29,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 10,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 2,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 34,
+      "guided": 60,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 89,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 7,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 102,
+      "guided": 27,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 111,
+      "guided": 88,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 46,
+      "guided": 25,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 28,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 10,
+      "guided": 20,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 9,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 193,
+      "guided": 58,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 32,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 54,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 5,
+      "guided": 23,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 200,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 10,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 25,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 35,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 31,
+      "guided": 23,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 50,
+      "guided": 19,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 39,
+      "guided": 40,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 6,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 7,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 66,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 44,
+      "guided": 47,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 9,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 39,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 35,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 91,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 8,
+      "guided": 29,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 6,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 11,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 32,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 80,
+      "guided": 28,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 21,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 67,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 8,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 178,
+      "guided": 86,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 41,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 43,
+      "guided": 65,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 19,
+      "guided": 15,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 7,
+      "guided": 16,
+      "capped": false
+    },
+    {
+      "givens": 27,
+      "mrv": 51,
+      "guided": 29,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 22,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 13,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 3,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 17,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 16,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 11,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 30,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 15,
+      "guided": 48,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 9,
+      "guided": 19,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 185,
+      "guided": 123,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 51,
+      "guided": 49,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 33,
+      "guided": 20,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 43,
+      "guided": 49,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 13,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 4,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 41,
+      "guided": 38,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 8,
+      "guided": 29,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 106,
+      "guided": 96,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 12,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 11,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 8,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 5,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 25,
+      "guided": 57,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 5,
+      "guided": 15,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 21,
+      "guided": 20,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 4,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 109,
+      "guided": 27,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 14,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 19,
+      "guided": 19,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 64,
+      "guided": 53,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 16,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 22,
+      "guided": 3,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 28,
+      "guided": 19,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 195,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 57,
+      "guided": 51,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 10,
+      "guided": 16,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 62,
+      "guided": 18,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 20,
+      "guided": 22,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 14,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 7,
+      "guided": 20,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 28,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 10,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 22,
+      "guided": 18,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 12,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 15,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 2,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 11,
+      "guided": 23,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 51,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 41,
+      "guided": 52,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 24,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 8,
+      "guided": 38,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 16,
+      "guided": 15,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 13,
+      "guided": 26,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 3,
+      "guided": 37,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 31,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 22,
+      "mrv": 247,
+      "guided": 36,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 12,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 14,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 18,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 7,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 11,
+      "guided": 28,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 2,
+      "guided": 2,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 4,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 4,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 316,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 61,
+      "guided": 117,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 17,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 19,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 11,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 3,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 15,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 20,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 543,
+      "guided": 189,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 17,
+      "guided": 18,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 7,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 6,
+      "guided": 2,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 8,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 20,
+      "guided": 36,
+      "capped": false
+    }
+  ]
+};
+
+const B = DATA.buckets;
+const GIVENS = B.map(b => b.givens);
+const X0 = GIVENS[0], X1 = GIVENS[GIVENS.length - 1];
+const fmt = v => v.toLocaleString('en-US');
+const NS = 'http://www.w3.org/2000/svg';
+
+const C = {
+  grid: 'rgba(255,255,255,.10)',
+  axis: '#94a3b8',
+  tick: '#7d8aa0',
+  mrvMedian: '#60a5fa',
+  mrvP90: '#a78bfa',
+  mrvMax: '#818cf8',
+  gdMedian: '#fbbf24',
+  gdP90: '#f97316',
+  gdMax: '#ef4444',
+};
+
+function el(tag, attrs, text) {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/** مقدار بزرگ‌تر ⇒ y کوچک‌تر ⇒ بالاتر روی صفحه. */
+function logY(lo, hi, top, bottom) {
+  const a = Math.log10(lo), span = Math.log10(hi) - a;
+  return v => bottom - ((Math.log10(Math.max(v, lo)) - a) / span) * (bottom - top);
+}
+function linY(lo, hi, top, bottom) {
+  return v => bottom - ((v - lo) / (hi - lo)) * (bottom - top);
+}
+function linX(lo, hi, left, right) {
+  return v => left + ((v - lo) / (hi - lo)) * (right - left);
+}
+
+const tt = document.getElementById('tt');
+function bindTip(node, html) {
+  node.style.cursor = 'crosshair';
+  node.addEventListener('mousemove', e => {
+    tt.innerHTML = html;
+    tt.classList.add('on');
+    const pad = 14, r = tt.getBoundingClientRect();
+    let x = e.clientX + pad, y = e.clientY + pad;
+    if (x + r.width > innerWidth - 8) x = e.clientX - r.width - pad;
+    if (y + r.height > innerHeight - 8) y = e.clientY - r.height - pad;
+    tt.style.left = x + 'px';
+    tt.style.top = y + 'px';
+  });
+  node.addEventListener('mouseleave', () => tt.classList.remove('on'));
+}
+
+/* ───────────── الف) نمودار اصلی ───────────── */
+const SERIES = [
+  { key: 'mrvMedian', label: 'MRV — میانه',        pick: b => b.mrv.median,    color: C.mrvMedian, dash: '',     w: 2.4, shape: 'circle' },
+  { key: 'mrvP90',    label: 'MRV — صدک ۹۰',       pick: b => b.mrv.p90,       color: C.mrvP90,    dash: '',     w: 2.4, shape: 'circle' },
+  { key: 'mrvMax',    label: 'MRV — بیشینه',       pick: b => b.mrv.max,       color: C.mrvMax,    dash: '3 4',  w: 1.4, shape: 'circle' },
+  { key: 'gdMedian',  label: 'جدید — میانه',       pick: b => b.guided.median, color: C.gdMedian,  dash: '7 4',  w: 2.4, shape: 'square' },
+  { key: 'gdP90',     label: 'جدید — صدک ۹۰',      pick: b => b.guided.p90,    color: C.gdP90,     dash: '7 4',  w: 2.4, shape: 'square' },
+  { key: 'gdMax',     label: 'جدید — بیشینه',      pick: b => b.guided.max,    color: C.gdMax,     dash: '2 4',  w: 1.4, shape: 'square' },
+];
+const hidden = new Set();
+
+function drawMain() {
+  const svg = document.getElementById('chartMain');
+  svg.innerHTML = '';
+  const W = 900, H = 440, L = 66, R = 18, T = 30, Bm = 58;
+  const x = linX(X0 - 0.4, X1 + 0.4, L, W - R);
+  const top = T, bottom = H - Bm;
+
+  const peak = Math.max(...B.map(b => Math.max(b.mrv.max, b.guided.max)));
+  const y = logY(1, peak * 1.15, top, bottom);
+
+  // نوار پنجرهٔ گذار فاز ۲۳–۲۵
+  const bx0 = x(22.5), bx1 = x(25.5);
+  svg.appendChild(el('rect', {
+    x: Math.min(bx0, bx1), y: top, width: Math.abs(bx1 - bx0), height: bottom - top,
+    fill: 'rgba(167,139,250,.10)', stroke: 'rgba(167,139,250,.35)', 'stroke-dasharray': '4 4',
+  }));
+  svg.appendChild(el('text', {
+    x: (bx0 + bx1) / 2, y: top - 9, fill: '#c4b5fd', 'font-size': 11, 'text-anchor': 'middle',
+  }, 'پنجرهٔ گذار فاز (۲۳–۲۵)'));
+
+  [1, 10, 100, 1000].filter(v => v <= peak * 1.15).forEach(v => {
+    const yy = y(v);
+    svg.appendChild(el('line', {
+      x1: L, x2: W - R, y1: yy, y2: yy, stroke: C.grid, 'stroke-dasharray': '2 5',
+    }));
+    svg.appendChild(el('text', {
+      x: L - 10, y: yy + 4, fill: C.tick, 'font-size': 10.5, 'text-anchor': 'end',
+    }, fmt(v)));
+  });
+
+  svg.appendChild(el('line', { x1: L, x2: W - R, y1: bottom, y2: bottom, stroke: C.axis }));
+  GIVENS.forEach(g => {
+    const xx = x(g);
+    svg.appendChild(el('line', { x1: xx, x2: xx, y1: bottom, y2: bottom + 5, stroke: C.axis }));
+    svg.appendChild(el('text', {
+      x: xx, y: bottom + 19, fill: '#cbd5e1', 'font-size': 10.5, 'text-anchor': 'middle',
+    }, g));
+  });
+  svg.appendChild(el('text', {
+    x: (L + W - R) / 2, y: bottom + 42, fill: C.tick, 'font-size': 12, 'text-anchor': 'middle',
+  }, 'تعداد سرنخ (givens)'));
+  svg.appendChild(el('text', {
+    x: 16, y: (top + bottom) / 2, fill: C.tick, 'font-size': 12, 'text-anchor': 'middle',
+    transform: 'rotate(-90 16 ' + ((top + bottom) / 2) + ')',
+  }, 'گره‌های جست‌وجو (nodes، لگاریتمی)'));
+
+  SERIES.forEach(s => {
+    if (hidden.has(s.key)) return;
+    const pts = B.map(b => [x(b.givens), y(s.pick(b))]);
+    svg.appendChild(el('polyline', {
+      points: pts.map(p => p.join(',')).join(' '),
+      fill: 'none', stroke: s.color, 'stroke-width': s.w,
+      'stroke-dasharray': s.dash, 'stroke-linejoin': 'round', 'stroke-linecap': 'round',
+      opacity: s.w < 2 ? 0.8 : 1,
+    }));
+    B.forEach((b, i) => {
+      const cx = pts[i][0], cy = pts[i][1], v = s.pick(b);
+      const shape = s.shape === 'square'
+        ? el('rect', { x: cx - 3.4, y: cy - 3.4, width: 6.8, height: 6.8, fill: s.color, stroke: '#1b1830', 'stroke-width': 1 })
+        : el('circle', { cx, cy, r: 3.6, fill: s.color, stroke: '#1b1830', 'stroke-width': 1 });
+      const hit = el('circle', { cx, cy, r: 10, fill: 'transparent' });
+      bindTip(hit,
+        '<div class="k">' + s.label + '</div>' +
+        '<div>سبد: <b>' + b.givens + '</b> سرنخ</div>' +
+        '<div>nodes: <b>' + fmt(v) + '</b></div>' +
+        '<div class="k">تعداد نمونه: ' + b.trials + '</div>');
+      svg.appendChild(shape);
+      svg.appendChild(hit);
+    });
+  });
+}
+
+function buildLegend() {
+  const box = document.getElementById('legend');
+  SERIES.forEach(s => {
+    const b = document.createElement('button');
+    b.innerHTML = '<i style="background:' + s.color + '"></i>' + s.label;
+    b.addEventListener('click', () => {
+      hidden.has(s.key) ? hidden.delete(s.key) : hidden.add(s.key);
+      b.classList.toggle('off', hidden.has(s.key));
+      drawMain();
+    });
+    box.appendChild(b);
+  });
+}
+
+/* ───────────── ب) درصد کاهش ───────────── */
+function drawGain() {
+  const svg = document.getElementById('chartGain');
+  const W = 900, H = 320, L = 58, R = 18, T = 26, Bm = 54;
+  const y = linY(-30, 100, T, H - Bm);
+  const bandW = (W - L - R) / B.length;
+
+  [-30, 0, 25, 50, 75, 100].forEach(v => {
+    const yy = y(v);
+    svg.appendChild(el('line', {
+      x1: L, x2: W - R, y1: yy, y2: yy,
+      stroke: v === 0 ? C.axis : C.grid, 'stroke-dasharray': v === 0 ? '' : '2 5',
+      'stroke-width': v === 0 ? 1.2 : 1,
+    }));
+    svg.appendChild(el('text', {
+      x: L - 10, y: yy + 4, fill: v < 0 ? '#f87171' : C.tick, 'font-size': 10.5, 'text-anchor': 'end',
+    }, v + '٪'));
+  });
+
+  const metrics = [
+    { label: 'کاهش میانگین', pick: b => b.reductionPct.mean, color: '#34d399' },
+    { label: 'کاهش صدک ۹۰', pick: b => b.reductionPct.p90, color: '#22d3ee' },
+  ];
+  const barW = (bandW * 0.6) / metrics.length;
+
+  B.forEach((b, i) => {
+    const cx = L + i * bandW + bandW / 2;
+    metrics.forEach((m, k) => {
+      const v = m.pick(b);
+      const yZero = y(0), yTop = y(v);
+      const bx = cx - (metrics.length * barW) / 2 + k * barW + 1;
+      const rect = el('rect', {
+        x: bx, y: Math.min(yZero, yTop), width: barW - 2, height: Math.max(1.5, Math.abs(yZero - yTop)),
+        rx: 2.5, fill: m.color, opacity: 0.85,
+      });
+      bindTip(rect,
+        '<div class="k">' + m.label + ' — سبد ' + b.givens + '</div>' +
+        '<div>MRV: <b>' + fmt(m === metrics[0] ? b.mrv.mean : b.mrv.p90) + '</b></div>' +
+        '<div>جدید: <b>' + fmt(m === metrics[0] ? b.guided.mean : b.guided.p90) + '</b></div>' +
+        '<div class="k">کاهش: ' + v + '٪ · نمونه: ' + b.trials + '</div>');
+      svg.appendChild(rect);
+      svg.appendChild(el('text', {
+        x: bx + (barW - 2) / 2, y: v >= 0 ? yTop - 5 : yTop + 13,
+        fill: v >= 0 ? m.color : '#f87171', 'font-size': 9, 'text-anchor': 'middle',
+      }, v + '٪'));
+    });
+    svg.appendChild(el('text', {
+      x: cx, y: H - Bm + 18, fill: '#cbd5e1', 'font-size': 11, 'text-anchor': 'middle',
+    }, b.givens));
+  });
+
+  metrics.forEach((m, k) => {
+    const gx = L + 6 + k * 118;
+    svg.appendChild(el('rect', { x: gx, y: T - 16, width: 10, height: 10, rx: 2, fill: m.color }));
+    svg.appendChild(el('text', { x: gx + 15, y: T - 7, fill: '#94a3b8', 'font-size': 10.5 }, m.label));
+  });
+
+  svg.appendChild(el('line', { x1: L, x2: W - R, y1: H - Bm, y2: H - Bm, stroke: C.axis }));
+  svg.appendChild(el('text', {
+    x: (L + W - R) / 2, y: H - 5, fill: C.tick, 'font-size': 11, 'text-anchor': 'middle',
+  }, 'سبد تعداد سرنخ — ستون زیر صفر یعنی موتور جدید بدتر بوده'));
+}
+
+/* ───────────── ج) تعداد نمونه ───────────── */
+function drawTrials() {
+  const svg = document.getElementById('chartTrials');
+  const W = 900, H = 240, L = 58, R = 18, T = 24, Bm = 48;
+  const maxN = Math.max(...B.map(b => b.trials));
+  const y = linY(0, maxN * 1.2, T, H - Bm);
+  const bandW = (W - L - R) / B.length;
+
+  [0, 50, 100, 150].filter(v => v <= maxN * 1.2).forEach(v => {
+    const yy = y(v);
+    svg.appendChild(el('line', { x1: L, x2: W - R, y1: yy, y2: yy, stroke: C.grid, 'stroke-dasharray': '2 5' }));
+    svg.appendChild(el('text', { x: L - 10, y: yy + 4, fill: C.tick, 'font-size': 10.5, 'text-anchor': 'end' }, v));
+  });
+
+  B.forEach((b, i) => {
+    const cx = L + i * bandW + bandW / 2;
+    const bw = bandW * 0.5;
+    const rect = el('rect', {
+      x: cx - bw / 2, y: y(b.trials), width: bw, height: Math.max(1, H - Bm - y(b.trials)),
+      rx: 4, fill: 'rgba(167,139,250,.7)', stroke: '#a78bfa', 'stroke-width': 1.2,
+    });
+    bindTip(rect,
+      '<div class="k">سبد ' + b.givens + ' سرنخ</div>' +
+      '<div>تعداد: <b>' + b.trials + '</b> از ' + DATA.trials + '</div>' +
+      '<div class="k">' + (100 * b.trials / DATA.trials).toFixed(1) + '٪</div>');
+    svg.appendChild(rect);
+    svg.appendChild(el('text', {
+      x: cx, y: y(b.trials) - 6, fill: '#c4b5fd', 'font-size': 10.5, 'text-anchor': 'middle',
+    }, b.trials));
+    svg.appendChild(el('text', {
+      x: cx, y: H - Bm + 18, fill: '#cbd5e1', 'font-size': 11, 'text-anchor': 'middle',
+    }, b.givens));
+  });
+
+  svg.appendChild(el('line', { x1: L, x2: W - R, y1: H - Bm, y2: H - Bm, stroke: C.axis }));
+  svg.appendChild(el('text', {
+    x: (L + W - R) / 2, y: H - 5, fill: C.tick, 'font-size': 11, 'text-anchor': 'middle',
+  }, 'سبد تعداد سرنخ — محور عمودی: تعداد پازل'));
+}
+
+/* ───────────── کارت‌های خلاصه ───────────── */
+(function drawCards() {
+  const w = DATA.window23to25;
+  const pct = v => (v > 0 ? v + '٪' : v + '٪');
+  document.getElementById('cards').innerHTML = [
+    [w.mrv.mean + ' → ' + w.guided.mean, 'میانگین nodes در ۲۳–۲۵ سرنخ (' + pct(w.reductionPct.mean) + ' کاهش)'],
+    [w.mrv.median + ' → ' + w.guided.median, 'میانه در همان پنجره (' + pct(w.reductionPct.median) + ' کاهش)'],
+    [w.mrv.p90 + ' → ' + w.guided.p90, 'صدک ۹۰ (' + pct(w.reductionPct.p90) + ' کاهش)'],
+    [w.mrv.max + ' → ' + w.guided.max, 'بیشینه (' + pct(w.reductionPct.max) + ' کاهش)'],
+    [DATA.overall.mismatchedOutcome, 'اختلاف حل‌شدن/اعتبار بین دو موتور'],
+    [DATA.trials, 'پازل یکسان برای هر دو موتور'],
+  ].map(([v, l]) => '<div class="card"><div class="v">' + v + '</div><div class="l">' + l + '</div></div>').join('');
+})();
+
+drawMain();
+buildLegend();
+drawGain();
+drawTrials();
+</script>
+</body>
+</html>

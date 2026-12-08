@@ -1,0 +1,79 @@
+[
+  {
+    "givens": 21,
+    "trials": 1,
+    "median": 47,
+    "p90": 47,
+    "max": 47,
+    "mean": 47,
+    "capped": 0,
+    "unsolved": 0,
+    "invalid": 0
+  },
+  {
+    "givens": 22,
+    "trials": 8,
+    "median": 117,
+    "p90": 199,
+    "max": 247,
+    "mean": 114,
+    "capped": 0,
+    "unsolved": 0,
+    "invalid": 0
+  },
+  {
+    "givens": 23,
+    "trials": 69,
+    "median": 41,
+    "p90": 274,
+    "max": 1057,
+    "mean": 118,
+    "capped": 0,
+    "unsolved": 0,
+    "invalid": 0
+  },
+  {
+    "givens": 24,
+    "trials": 146,
+    "median": 21,
+    "p90": 121,
+    "max": 1029,
+    "mean": 55,
+    "capped": 0,
+    "unsolved": 0,
+    "invalid": 0
+  },
+  {
+    "givens": 25,
+    "trials": 124,
+    "median": 14,
+    "p90": 51,
+    "max": 243,
+    "mean": 25,
+    "capped": 0,
+    "unsolved": 0,
+    "invalid": 0
+  },
+  {
+    "givens": 26,
+    "trials": 41,
+    "median": 19,
+    "p90": 59,
+    "max": 291,
+    "mean": 33,
+    "capped": 0,
+    "unsolved": 0,
+    "invalid": 0
+  },
+  {
+    "givens": 27,
+    "trials": 11,
+    "median": 15,
+    "p90": 44,
+    "max": 51,
+    "mean": 19,
+    "capped": 0,
+    "unsolved": 0,
+    "invalid": 0
+  }
+]

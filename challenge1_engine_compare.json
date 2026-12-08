@@ -1,0 +1,2628 @@
+{
+  "engine": {
+    "legacy": "mrv",
+    "candidate": "guided"
+  },
+  "metric": "nodes (پازل‌های وارد‌شده)",
+  "seed": 20261121,
+  "trials": 400,
+  "cap": 50000,
+  "buckets": [
+    {
+      "givens": 21,
+      "trials": 1,
+      "mrv": {
+        "mean": 47,
+        "median": 47,
+        "p90": 47,
+        "max": 47
+      },
+      "guided": {
+        "mean": 25,
+        "median": 25,
+        "p90": 25,
+        "max": 25
+      },
+      "reductionPct": {
+        "mean": 46.8,
+        "median": 46.8,
+        "p90": 46.8,
+        "max": 46.8
+      },
+      "capped": 0,
+      "mismatchedOutcome": 0
+    },
+    {
+      "givens": 22,
+      "trials": 8,
+      "mrv": {
+        "mean": 114,
+        "median": 117,
+        "p90": 199,
+        "max": 247
+      },
+      "guided": {
+        "mean": 67,
+        "median": 36,
+        "p90": 177,
+        "max": 222
+      },
+      "reductionPct": {
+        "mean": 41.2,
+        "median": 69.2,
+        "p90": 11.1,
+        "max": 10.1
+      },
+      "capped": 0,
+      "mismatchedOutcome": 0
+    },
+    {
+      "givens": 23,
+      "trials": 69,
+      "mrv": {
+        "mean": 118,
+        "median": 41,
+        "p90": 274,
+        "max": 1057
+      },
+      "guided": {
+        "mean": 39,
+        "median": 24,
+        "p90": 82,
+        "max": 290
+      },
+      "reductionPct": {
+        "mean": 66.9,
+        "median": 41.5,
+        "p90": 70.1,
+        "max": 72.6
+      },
+      "capped": 0,
+      "mismatchedOutcome": 0
+    },
+    {
+      "givens": 24,
+      "trials": 146,
+      "mrv": {
+        "mean": 55,
+        "median": 21,
+        "p90": 121,
+        "max": 1029
+      },
+      "guided": {
+        "mean": 26,
+        "median": 14,
+        "p90": 58,
+        "max": 224
+      },
+      "reductionPct": {
+        "mean": 52.7,
+        "median": 33.3,
+        "p90": 52.1,
+        "max": 78.2
+      },
+      "capped": 0,
+      "mismatchedOutcome": 0
+    },
+    {
+      "givens": 25,
+      "trials": 124,
+      "mrv": {
+        "mean": 25,
+        "median": 14,
+        "p90": 51,
+        "max": 243
+      },
+      "guided": {
+        "mean": 20,
+        "median": 11,
+        "p90": 41,
+        "max": 297
+      },
+      "reductionPct": {
+        "mean": 20,
+        "median": 21.4,
+        "p90": 19.6,
+        "max": -22.2
+      },
+      "capped": 0,
+      "mismatchedOutcome": 0
+    },
+    {
+      "givens": 26,
+      "trials": 41,
+      "mrv": {
+        "mean": 33,
+        "median": 19,
+        "p90": 59,
+        "max": 291
+      },
+      "guided": {
+        "mean": 18,
+        "median": 14,
+        "p90": 34,
+        "max": 91
+      },
+      "reductionPct": {
+        "mean": 45.5,
+        "median": 26.3,
+        "p90": 42.4,
+        "max": 68.7
+      },
+      "capped": 0,
+      "mismatchedOutcome": 0
+    },
+    {
+      "givens": 27,
+      "trials": 11,
+      "mrv": {
+        "mean": 19,
+        "median": 15,
+        "p90": 44,
+        "max": 51
+      },
+      "guided": {
+        "mean": 11,
+        "median": 10,
+        "p90": 18,
+        "max": 29
+      },
+      "reductionPct": {
+        "mean": 42.1,
+        "median": 33.3,
+        "p90": 59.1,
+        "max": 43.1
+      },
+      "capped": 0,
+      "mismatchedOutcome": 0
+    }
+  ],
+  "overall": {
+    "trials": 400,
+    "mrv": {
+      "mean": 55,
+      "median": 19,
+      "p90": 128,
+      "max": 1057
+    },
+    "guided": {
+      "mean": 26,
+      "median": 14,
+      "p90": 55,
+      "max": 297
+    },
+    "reductionPct": {
+      "mean": 52.7,
+      "median": 26.3,
+      "p90": 57,
+      "max": 71.9
+    },
+    "capped": 0,
+    "mismatchedOutcome": 0
+  },
+  "window23to25": {
+    "trials": 339,
+    "mrv": {
+      "mean": 57,
+      "median": 19,
+      "p90": 128,
+      "max": 1057
+    },
+    "guided": {
+      "mean": 27,
+      "median": 14,
+      "p90": 57,
+      "max": 297
+    },
+    "reductionPct": {
+      "mean": 52.6,
+      "median": 26.3,
+      "p90": 55.5,
+      "max": 71.9
+    },
+    "capped": 0,
+    "mismatchedOutcome": 0
+  },
+  "pairs": [
+    {
+      "givens": 25,
+      "mrv": 50,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 29,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 6,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 23,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 243,
+      "guided": 49,
+      "capped": false
+    },
+    {
+      "givens": 27,
+      "mrv": 9,
+      "guided": 15,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 54,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 27,
+      "mrv": 44,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 55,
+      "guided": 47,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 29,
+      "guided": 21,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 41,
+      "guided": 98,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 38,
+      "guided": 37,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 21,
+      "guided": 2,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 31,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 4,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 30,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 19,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 6,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 15,
+      "guided": 30,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 8,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 90,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 170,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 8,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 12,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 30,
+      "guided": 3,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 8,
+      "guided": 34,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 16,
+      "guided": 24,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 3,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 29,
+      "guided": 24,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 27,
+      "guided": 16,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 7,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 15,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 27,
+      "mrv": 8,
+      "guided": 2,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 12,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 32,
+      "guided": 27,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 45,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 21,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 2,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 23,
+      "guided": 28,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 31,
+      "guided": 30,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 84,
+      "guided": 24,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 6,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 56,
+      "guided": 42,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 9,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 18,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 128,
+      "guided": 53,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 255,
+      "guided": 37,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 94,
+      "guided": 15,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 7,
+      "guided": 36,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 37,
+      "guided": 34,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 68,
+      "guided": 32,
+      "capped": false
+    },
+    {
+      "givens": 27,
+      "mrv": 17,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 37,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 22,
+      "mrv": 25,
+      "guided": 36,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 15,
+      "guided": 18,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 12,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 291,
+      "guided": 17,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 5,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 46,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 12,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 24,
+      "guided": 65,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 7,
+      "guided": 51,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 3,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 4,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 350,
+      "guided": 290,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 49,
+      "guided": 27,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 19,
+      "guided": 18,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 16,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 21,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 9,
+      "guided": 34,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 40,
+      "guided": 50,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 4,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 8,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 2,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 134,
+      "guided": 37,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 59,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 49,
+      "guided": 23,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 190,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 9,
+      "guided": 24,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 23,
+      "guided": 17,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 11,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 28,
+      "guided": 2,
+      "capped": false
+    },
+    {
+      "givens": 22,
+      "mrv": 12,
+      "guided": 16,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 6,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 277,
+      "guided": 88,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 46,
+      "guided": 20,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 69,
+      "guided": 77,
+      "capped": false
+    },
+    {
+      "givens": 22,
+      "mrv": 171,
+      "guided": 222,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 142,
+      "guided": 297,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 30,
+      "guided": 21,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 15,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 38,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 3,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 16,
+      "guided": 100,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 14,
+      "guided": 25,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 13,
+      "guided": 25,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 20,
+      "guided": 24,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 113,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 76,
+      "guided": 18,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 16,
+      "guided": 37,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 2,
+      "guided": 2,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 8,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 6,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 247,
+      "guided": 38,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 8,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 8,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 82,
+      "guided": 20,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 232,
+      "guided": 18,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 94,
+      "guided": 45,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 14,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 8,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 7,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 27,
+      "guided": 16,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 12,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 89,
+      "guided": 34,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 16,
+      "guided": 22,
+      "capped": false
+    },
+    {
+      "givens": 22,
+      "mrv": 178,
+      "guided": 157,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 6,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 7,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 163,
+      "guided": 17,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 249,
+      "guided": 199,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 270,
+      "guided": 17,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 9,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 13,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 1,
+      "guided": 1,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 10,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 5,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 28,
+      "guided": 25,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 68,
+      "guided": 78,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 50,
+      "guided": 65,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 7,
+      "guided": 20,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 26,
+      "guided": 29,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 18,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 5,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 24,
+      "guided": 48,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 9,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 1029,
+      "guided": 224,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 112,
+      "guided": 55,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 8,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 2,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 4,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 16,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 4,
+      "guided": 3,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 37,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 24,
+      "guided": 3,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 8,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 1,
+      "guided": 1,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 411,
+      "guided": 151,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 61,
+      "guided": 61,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 60,
+      "guided": 73,
+      "capped": false
+    },
+    {
+      "givens": 27,
+      "mrv": 21,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 6,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 12,
+      "guided": 43,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 23,
+      "guided": 15,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 12,
+      "guided": 42,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 4,
+      "guided": 23,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 14,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 98,
+      "guided": 25,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 8,
+      "guided": 26,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 17,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 18,
+      "guided": 29,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 4,
+      "guided": 3,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 85,
+      "guided": 113,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 6,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 21,
+      "mrv": 47,
+      "guided": 25,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 31,
+      "guided": 27,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 53,
+      "guided": 29,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 1049,
+      "guided": 50,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 273,
+      "guided": 40,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 21,
+      "guided": 19,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 128,
+      "guided": 30,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 36,
+      "guided": 32,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 17,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 27,
+      "mrv": 15,
+      "guided": 18,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 15,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 44,
+      "guided": 22,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 40,
+      "guided": 54,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 31,
+      "guided": 20,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 21,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 22,
+      "guided": 82,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 56,
+      "guided": 23,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 4,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 6,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 3,
+      "guided": 17,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 64,
+      "guided": 91,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 17,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 7,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 21,
+      "guided": 24,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 26,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 8,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 9,
+      "guided": 20,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 119,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 26,
+      "guided": 23,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 21,
+      "guided": 34,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 57,
+      "guided": 18,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 134,
+      "guided": 16,
+      "capped": false
+    },
+    {
+      "givens": 27,
+      "mrv": 6,
+      "guided": 3,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 5,
+      "guided": 17,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 28,
+      "guided": 37,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 160,
+      "guided": 62,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 7,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 22,
+      "mrv": 44,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 6,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 4,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 26,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 67,
+      "guided": 54,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 168,
+      "guided": 20,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 124,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 12,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 27,
+      "guided": 39,
+      "capped": false
+    },
+    {
+      "givens": 22,
+      "mrv": 170,
+      "guided": 43,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 53,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 1057,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 14,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 6,
+      "guided": 3,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 26,
+      "guided": 28,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 59,
+      "guided": 15,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 56,
+      "guided": 55,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 11,
+      "guided": 20,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 13,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 5,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 16,
+      "guided": 52,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 21,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 67,
+      "guided": 51,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 6,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 22,
+      "mrv": 63,
+      "guided": 15,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 23,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 222,
+      "guided": 141,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 53,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 27,
+      "mrv": 5,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 19,
+      "guided": 21,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 5,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 27,
+      "mrv": 27,
+      "guided": 17,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 48,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 5,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 12,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 27,
+      "mrv": 9,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 20,
+      "guided": 18,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 9,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 197,
+      "guided": 31,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 17,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 545,
+      "guided": 72,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 10,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 21,
+      "guided": 38,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 48,
+      "guided": 193,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 104,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 3,
+      "guided": 2,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 11,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 37,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 5,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 15,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 6,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 9,
+      "guided": 25,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 11,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 713,
+      "guided": 80,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 122,
+      "guided": 43,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 26,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 6,
+      "guided": 24,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 65,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 70,
+      "guided": 61,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 27,
+      "guided": 21,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 2,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 11,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 3,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 380,
+      "guided": 39,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 38,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 34,
+      "guided": 3,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 79,
+      "guided": 60,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 114,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 190,
+      "guided": 80,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 39,
+      "guided": 17,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 29,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 10,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 2,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 34,
+      "guided": 60,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 89,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 7,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 102,
+      "guided": 27,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 111,
+      "guided": 88,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 46,
+      "guided": 25,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 28,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 10,
+      "guided": 20,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 9,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 193,
+      "guided": 58,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 32,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 54,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 5,
+      "guided": 23,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 200,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 10,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 25,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 35,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 31,
+      "guided": 23,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 50,
+      "guided": 19,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 39,
+      "guided": 40,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 6,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 7,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 66,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 44,
+      "guided": 47,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 9,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 39,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 35,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 91,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 8,
+      "guided": 29,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 6,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 11,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 32,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 80,
+      "guided": 28,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 21,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 67,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 8,
+      "guided": 10,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 178,
+      "guided": 86,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 41,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 43,
+      "guided": 65,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 19,
+      "guided": 15,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 7,
+      "guided": 16,
+      "capped": false
+    },
+    {
+      "givens": 27,
+      "mrv": 51,
+      "guided": 29,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 22,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 13,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 3,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 17,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 16,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 11,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 30,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 15,
+      "guided": 48,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 9,
+      "guided": 19,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 185,
+      "guided": 123,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 51,
+      "guided": 49,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 33,
+      "guided": 20,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 43,
+      "guided": 49,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 13,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 4,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 41,
+      "guided": 38,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 8,
+      "guided": 29,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 106,
+      "guided": 96,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 12,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 11,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 8,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 5,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 25,
+      "guided": 57,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 5,
+      "guided": 15,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 21,
+      "guided": 20,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 4,
+      "guided": 9,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 109,
+      "guided": 27,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 14,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 19,
+      "guided": 19,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 64,
+      "guided": 53,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 16,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 22,
+      "guided": 3,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 28,
+      "guided": 19,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 195,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 57,
+      "guided": 51,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 10,
+      "guided": 16,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 62,
+      "guided": 18,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 20,
+      "guided": 22,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 14,
+      "guided": 7,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 7,
+      "guided": 20,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 28,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 10,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 22,
+      "guided": 18,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 12,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 15,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 2,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 11,
+      "guided": 23,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 51,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 41,
+      "guided": 52,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 8,
+      "guided": 24,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 8,
+      "guided": 38,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 16,
+      "guided": 15,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 13,
+      "guided": 26,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 3,
+      "guided": 37,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 31,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 22,
+      "mrv": 247,
+      "guided": 36,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 12,
+      "guided": 11,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 14,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 18,
+      "guided": 4,
+      "capped": false
+    },
+    {
+      "givens": 26,
+      "mrv": 7,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 11,
+      "guided": 28,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 2,
+      "guided": 2,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 4,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 4,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 316,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 61,
+      "guided": 117,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 17,
+      "guided": 13,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 19,
+      "guided": 6,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 11,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 3,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 15,
+      "guided": 14,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 20,
+      "guided": 8,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 543,
+      "guided": 189,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 17,
+      "guided": 18,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 7,
+      "guided": 5,
+      "capped": false
+    },
+    {
+      "givens": 23,
+      "mrv": 6,
+      "guided": 2,
+      "capped": false
+    },
+    {
+      "givens": 24,
+      "mrv": 8,
+      "guided": 12,
+      "capped": false
+    },
+    {
+      "givens": 25,
+      "mrv": 20,
+      "guided": 36,
+      "capped": false
+    }
+  ]
+}
